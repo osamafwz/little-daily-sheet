@@ -62,7 +62,7 @@ if(savedName){kid.value=savedName;}
 if(savedHero){document.querySelector('.photo').src=savedHero;}
 kid.addEventListener('input',()=>{const n=kid.value.trim()||'Emma';
  localStorage.setItem('lds-name',kid.value.trim());
- const boy=boys.has(n.toLowerCase().split(' ')[0])||['carlos','alberto','tarek','ahmed','hassan'].includes(n.toLowerCase().split(' ')[0]);
+ const storedGender=localStorage.getItem('lds-gender'); const boy=storedGender?storedGender==='boy':(boys.has(n.toLowerCase().split(' ')[0])||['carlos','alberto','tarek','ahmed','hassan'].includes(n.toLowerCase().split(' ')[0]));
  document.getElementById('go').textContent=boy?'See his sheet →':'See her sheet →';
  document.querySelector('.cta label').firstChild.textContent=boy?'📷 Add his photo (optional)':'📷 Add her photo (optional)';
  document.getElementById('kidname').textContent=n.split(' ')[0];
@@ -81,7 +81,7 @@ document.getElementById('photo').addEventListener('change',async e=>{
    const poll=setInterval(async()=>{
     const res=await (await fetch(BRIDGE+'/result?id='+id)).json();
     if(res.image){clearInterval(poll);
-     localStorage.setItem('lds-hero',res.image); localStorage.removeItem('lds-pending');
+     localStorage.setItem('lds-hero',res.image); if(res.gender)localStorage.setItem('lds-gender',res.gender); localStorage.removeItem('lds-pending');
      label.firstChild.textContent='✓ Ready! Refresh to see the hero picture';}
    },5000);
   }catch(err){label.firstChild.textContent='Please try again';}
@@ -99,7 +99,7 @@ if(pendingId && !localStorage.getItem('lds-hero')){
  label.firstChild.textContent='✨ One moment — personalizing your page…';
  const poll=setInterval(async()=>{
   try{const res=await (await fetch(BRIDGE+'/result?id='+pendingId)).json();
-  if(res.image){clearInterval(poll);localStorage.setItem('lds-hero',res.image);localStorage.removeItem('lds-pending');
+  if(res.image){clearInterval(poll);localStorage.setItem('lds-hero',res.image);if(res.gender)localStorage.setItem('lds-gender',res.gender);localStorage.removeItem('lds-pending');
    label.firstChild.textContent='✓ Ready! Refresh to see the hero picture';}}catch(e){}
  },5000);
 }
