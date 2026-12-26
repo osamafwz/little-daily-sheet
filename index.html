@@ -63,7 +63,7 @@ function applyReveal(){
  document.querySelector('.kidname2').textContent=n;
  const hero=localStorage.getItem('lds-hero');
  if(hero)document.querySelector('.photo').src=hero;
- const sym={star:'⭐',dino:'🦕',rocket:'🚀',butterfly:'🦋'}[profile.symbol]||'⭐';
+ const sym={star:'⭐',dino:'🦕',rocket:'🚀',butterfly:'🦋',puppy:'🐶',kitten:'🐱',lion:'🦁',bunny:'🐰',unicorn:'🦄',soccer:'⚽'}[profile.symbol]||'⭐';
  document.querySelector('.minisheet small').textContent=(profile.level||'Grade 1')+' · Week '+(profile.week||1)+' '+sym;
  document.getElementById('wizard').innerHTML='<h3 style="margin:0 0 8px;font-size:24px">Welcome back!</h3><p style="margin:0 0 16px;font-weight:700;opacity:.8">Today\'s sheet is ready for '+n+'.</p><button class="btn" onclick="speak()">See '+(boy?'his':'her')+' sheet →</button> <button class="btn" style="background:#fff;color:var(--ink);border:2px solid #e7ddc8;box-shadow:none" onclick="restart()">Start over</button>';
  document.getElementById('wbar').style.width='100%';
@@ -75,7 +75,7 @@ const steps=[
  {q:()=> first(profile.name)+' is a…', opts:[['Boy','boy'],['Girl','girl']], key:'gender'},
  {q:()=> 'How old is '+first(profile.name)+'?', opts:[['5','5'],['6','6'],['7','7'],['8 or older','8+']], key:'age'},
  {q:()=> 'Where should '+first(profile.name)+' start?', opts:[['Kindergarten','Kindergarten'],['Grade 1','Grade 1'],['Grade 2','Grade 2']], key:'level'},
- {q:()=> 'Pick a favorite symbol for '+first(profile.name), opts:[['⭐ Star','star'],['🦕 Dinosaur','dino'],['🚀 Rocket','rocket'],['🦋 Butterfly','butterfly']], key:'symbol'},
+ {q:()=> 'Pick a favorite symbol for '+first(profile.name), opts:[['⭐ Star','star'],['🦕 Dinosaur','dino'],['🚀 Rocket','rocket'],['🦋 Butterfly','butterfly'],['🐶 Puppy','puppy'],['🐱 Kitten','kitten'],['🦁 Lion','lion'],['🐰 Bunny','bunny'],['🦄 Unicorn','unicorn'],['⚽ Soccer ball','soccer']], key:'symbol'},
  {q:()=> 'Add a photo of '+first(profile.name)+' (optional)', html:()=>'<p style="font-weight:700;opacity:.75;margin:0 0 14px">We turn it into a hero picture for the page. No photo? No problem.</p><label class="btn" style="background:var(--sage);display:inline-flex;cursor:pointer">📷 Add photo<input id="wphoto" type="file" accept="image/*" hidden></label> <button class="btn" style="background:#fff;color:var(--ink);border:2px solid #e7ddc8;box-shadow:none" onclick="finish(false)">Skip</button>'}
 ];
 let step=0;
@@ -100,7 +100,7 @@ function uploadPhoto(e){
  reader.onload=async()=>{
   waiting(true);
   try{
-   const r=await fetch(BRIDGE+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:profile.name,photo:reader.result})});
+   const r=await fetch(BRIDGE+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:profile.name,symbol:profile.symbol,gender:profile.gender,age:profile.age,level:profile.level,photo:reader.result})});
    const {id}=await r.json();localStorage.setItem('lds-pending',id);poll(id);
   }catch(err){waiting(false);}
  };
