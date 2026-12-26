@@ -24,7 +24,7 @@ h1 .hl svg{position:absolute;left:0;bottom:-10px;width:100%}
 .scene{position:relative}
 .scene .photo{width:100%;height:540px;object-fit:cover;object-position:center 62%;border-radius:30px;box-shadow:0 30px 60px #33402e26;display:block}
 .owl{position:absolute;left:-46px;bottom:-26px;width:190px;border-radius:50%;border:8px solid var(--bg);box-shadow:0 18px 36px #33402e2b}
-.minisheet{position:absolute;left:-18px;bottom:26px;background:var(--card);border-radius:18px;padding:16px 20px;box-shadow:0 18px 38px #33402e2b;transform:rotate(3deg);max-width:250px}
+.minisheet{position:relative;margin:16px auto 0;background:var(--card);border-radius:18px;padding:14px 20px;box-shadow:0 12px 28px #33402e1f;max-width:340px;text-align:center}
 .minisheet b{font-family:Fredoka;font-weight:600;font-size:20px;display:block}
 .minisheet small{font-weight:800;opacity:.65}
 .stars{color:var(--sun);font-size:20px;letter-spacing:3px}
@@ -104,13 +104,13 @@ function uploadPhoto(e){
    const {id}=await r.json();localStorage.setItem('lds-pending',id);poll(id);
   }catch(err){waiting(false);}
  };
- reader.readAsDataURL(f);
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,800/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);reader.result=c.toDataURL('image/jpeg',.82);reader.onload();};img.src=URL.createObjectURL(f);
 }
 function waiting(received){
  const n=first(profile.name), sym={star:'⭐',dino:'🦕',rocket:'🚀',butterfly:'🦋'}[profile.symbol]||'⭐';
  document.getElementById('wstep').innerHTML=
  '<h3 style="margin:0 0 6px;font-size:26px">One moment — personalizing everything for '+n+'…</h3>'+
- '<p style="font-weight:700;opacity:.75;margin:0 0 16px">This takes about a minute. Watch it happen:</p>'+
+ '<p style="font-weight:700;opacity:.75;margin:0 0 16px">This takes about two minutes. Watch it happen:</p>'+
  '<div id="checks" style="font-weight:800;line-height:2.1;font-size:17px">'+
  '<div id="c1">⏳ Writing '+n+'\'s name on the sheet…</div>'+
  '<div id="c2">⏳ Adding the favorite symbol '+sym+'</div>'+
@@ -124,13 +124,13 @@ function waiting(received){
  const typer=setInterval(()=>{mn.textContent=name.slice(0,++i)+"'s sheet";if(i>=name.length){clearInterval(typer);document.getElementById('c1').textContent='✓ '+name+'\'s name is on the sheet';setTimeout(()=>document.getElementById('c2').textContent='✓ Favorite symbol added '+sym,700);setTimeout(()=>document.getElementById('c4').textContent='✓ Week 1 of '+(profile.level||'Grade 1')+' is ready',1400);}},180);
  const tips=['Today\'s sheet takes just 10 minutes.','Every sheet ends with a coloring page reward.','No prep, no ads, no sign-up — ever.','An answer key is always included for you.'];
  let t=0;const tip=document.getElementById('tip');tip.textContent='💡 '+tips[0];
- setInterval(()=>{tip.textContent='💡 '+tips[++t%tips.length];},4000);
+ setInterval(()=>{tip.textContent='💡 '+tips[++t%tips.length];},2000);
 }
 function poll(id){
  const iv=setInterval(async()=>{
   try{const res=await (await fetch(BRIDGE+'/result?id='+id)).json();
   if(res.image){clearInterval(iv);localStorage.setItem('lds-hero',res.image);localStorage.removeItem('lds-pending');ready();}}catch(e){}
- },4000);
+ },2000);
 }
 function ready(){
  document.getElementById('c3').textContent='✓ Hero picture is ready';
