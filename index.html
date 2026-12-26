@@ -63,7 +63,7 @@ function applyReveal(){
  document.querySelector('.kidname2').textContent=n;
  const hero=localStorage.getItem('lds-hero');
  if(hero)document.querySelector('.photo').src=hero;
- const sym={star:'⭐',dino:'🦕',rocket:'🚀',butterfly:'🦋',puppy:'🐶',kitten:'🐱',lion:'🦁',bunny:'🐰',unicorn:'🦄',soccer:'⚽'}[profile.symbol]||'⭐';
+ const sym={soccer:'⚽',basketball:'🏀',baseball:'⚾',dino:'🦕',space:'🚀',castle:'🏰',racecar:'🏎️',robot:'🤖',games:'🎮',music:'🎸',ocean:'🐠',puppy:'🐶',kitten:'🐱',unicorn:'🦄',butterfly:'🦋'}[profile.symbol]||'⭐';
  document.querySelector('.minisheet small').textContent=(profile.level||'Grade 1')+' · Week '+(profile.week||1)+' '+sym;
  document.getElementById('wizard').innerHTML='<h3 style="margin:0 0 8px;font-size:24px">Welcome back!</h3><p style="margin:0 0 16px;font-weight:700;opacity:.8">Today\'s sheet is ready for '+n+'.</p><button class="btn" onclick="speak()">See '+(boy?'his':'her')+' sheet →</button> <button class="btn" style="background:#fff;color:var(--ink);border:2px solid #e7ddc8;box-shadow:none" onclick="restart()">Start over</button>';
  document.getElementById('wbar').style.width='100%';
@@ -75,7 +75,7 @@ const steps=[
  {q:()=> first(profile.name)+' is a…', opts:[['Boy','boy'],['Girl','girl']], key:'gender'},
  {q:()=> 'How old is '+first(profile.name)+'?', opts:[['5','5'],['6','6'],['7','7'],['8 or older','8+']], key:'age'},
  {q:()=> 'Where should '+first(profile.name)+' start?', opts:[['Kindergarten','Kindergarten'],['Grade 1','Grade 1'],['Grade 2','Grade 2']], key:'level'},
- {q:()=> 'Pick a favorite symbol for '+first(profile.name), opts:[['⭐ Star','star'],['🦕 Dinosaur','dino'],['🚀 Rocket','rocket'],['🦋 Butterfly','butterfly'],['🐶 Puppy','puppy'],['🐱 Kitten','kitten'],['🦁 Lion','lion'],['🐰 Bunny','bunny'],['🦄 Unicorn','unicorn'],['⚽ Soccer ball','soccer']], key:'symbol'},
+ {q:()=> 'What does '+first(profile.name)+' love most?', opts:[['⚽ Soccer','soccer'],['🏀 Basketball','basketball'],['⚾ Baseball','baseball'],['🦕 Dinosaurs','dino'],['🚀 Space','space'],['🏰 Castles & knights','castle'],['🏎️ Race cars','racecar'],['🤖 Robots','robot'],['🎮 Video games','games'],['🎸 Music','music'],['🐠 Ocean & fish','ocean'],['🐶 Dogs','puppy'],['🐱 Cats','kitten'],['🦄 Unicorns','unicorn'],['🦋 Butterflies & nature','butterfly']], key:'symbol'},
  {q:()=> 'Add a photo of '+first(profile.name)+' (optional)', html:()=>'<p style="font-weight:700;opacity:.75;margin:0 0 14px">We turn it into a hero picture for the page. No photo? No problem.</p><label class="btn" style="background:var(--sage);display:inline-flex;cursor:pointer">📷 Add photo<input id="wphoto" type="file" accept="image/*" hidden></label> <button class="btn" style="background:#fff;color:var(--ink);border:2px solid #e7ddc8;box-shadow:none" onclick="finish(false)">Skip</button>'}
 ];
 let step=0;
@@ -112,13 +112,13 @@ function uploadPhoto(e){
  img.src=URL.createObjectURL(f);
 }
 function waiting(received){
- const n=first(profile.name), sym={star:'⭐',dino:'🦕',rocket:'🚀',butterfly:'🦋'}[profile.symbol]||'⭐';
+ const n=first(profile.name), sym={soccer:'⚽',basketball:'🏀',baseball:'⚾',dino:'🦕',space:'🚀',castle:'🏰',racecar:'🏎️',robot:'🤖',games:'🎮',music:'🎸',ocean:'🐠',puppy:'🐶',kitten:'🐱',unicorn:'🦄',butterfly:'🦋'}[profile.symbol]||'⭐';
  document.getElementById('wstep').innerHTML=
  '<h3 style="margin:0 0 6px;font-size:26px">One moment — personalizing everything for '+n+'…</h3>'+
  '<p style="font-weight:700;opacity:.75;margin:0 0 16px">This takes about two minutes. Watch it happen:</p>'+
  '<div id="checks" style="font-weight:800;line-height:2.1;font-size:17px">'+
  '<div id="c1">⏳ Writing '+n+'\'s name on the sheet…</div>'+
- '<div id="c2">⏳ Adding the favorite symbol '+sym+'</div>'+
+ '<div id="c2">⏳ Building the favorite world '+sym+'</div>'+
  '<div id="c3">⏳ '+(received?'Photo received ✓ — drawing the hero picture…':'Drawing the hero picture…')+'</div>'+
  '<div id="c4">⏳ Preparing Week 1 of '+(profile.level||'Grade 1')+'</div></div>'+
  '<div style="background:#faf6ef;border:2px dashed #e7ddc8;border-radius:16px;padding:16px;margin-top:16px;text-align:center"><div id="mininame" style="font-size:30px;font-weight:800;color:var(--sage)"></div><div id="symbounce" style="font-size:44px;display:inline-block;animation:bob 1.2s ease-in-out infinite">'+sym+'</div></div>'+
@@ -126,7 +126,7 @@ function waiting(received){
  '<button class="btn" id="waitbtn" disabled style="margin-top:16px;opacity:.65">✨ Please wait — personalizing…</button>';
  document.getElementById('wbar').style.width='85%';
  const name=n;let i=0;const mn=document.getElementById('mininame');
- const typer=setInterval(()=>{mn.textContent=name.slice(0,++i)+"'s sheet";if(i>=name.length){clearInterval(typer);document.getElementById('c1').textContent='✓ '+name+'\'s name is on the sheet';setTimeout(()=>document.getElementById('c2').textContent='✓ Favorite symbol added '+sym,700);setTimeout(()=>document.getElementById('c4').textContent='✓ Week 1 of '+(profile.level||'Grade 1')+' is ready',1400);}},180);
+ const typer=setInterval(()=>{mn.textContent=name.slice(0,++i)+"'s sheet";if(i>=name.length){clearInterval(typer);document.getElementById('c1').textContent='✓ '+name+'\'s name is on the sheet';setTimeout(()=>document.getElementById('c2').textContent='✓ Favorite world is in the picture '+sym,700);setTimeout(()=>document.getElementById('c4').textContent='✓ Week 1 of '+(profile.level||'Grade 1')+' is ready',1400);}},180);
  const tips=['Today\'s sheet takes just 10 minutes.','Every sheet ends with a coloring page reward.','No prep, no ads, no sign-up — ever.','An answer key is always included for you.'];
  let t=0;const tip=document.getElementById('tip');tip.textContent='💡 '+tips[0];
  setInterval(()=>{tip.textContent='💡 '+tips[++t%tips.length];},2000);
