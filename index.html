@@ -57,7 +57,11 @@ h1 .hl svg{position:absolute;left:0;bottom:-10px;width:100%}
 <script>
 const kid=document.getElementById('kid');
 const boys=new Set(['liam','noah','oliver','elijah','mateo','theodore','levi','lucas','james','benjamin','henry','alexander','jack','owen','daniel','leo','omar','adam','youssef','ahmed','mohamed','karim','sami','tarek','hassan','ali','ibrahim','mostafa','khaled','ramy','sherif','wael','hany','tamer','emad','adel','magdy','nasser','fady','george','mina','peter','john','michael','david','adam','ryan','ethan','mason','logan','jacob','matthew','joseph','samuel','caleb','isaac','luke','gabriel','carter','julian','wyatt','christian','hunter','jonathan','aaron','charles','thomas','connor','josiah','caleb','nathan','caleb']);
+const savedName=localStorage.getItem('lds-name'), savedHero=localStorage.getItem('lds-hero');
+if(savedName){kid.value=savedName;}
+if(savedHero){document.querySelector('.photo').src=savedHero;}
 kid.addEventListener('input',()=>{const n=kid.value.trim()||'Emma';
+ localStorage.setItem('lds-name',kid.value.trim());
  const boy=boys.has(n.toLowerCase());
  document.getElementById('go').textContent=boy?'See his sheet →':'See her sheet →';
  document.querySelector('.cta label').firstChild.textContent=boy?'📷 Add his photo (optional)':'📷 Add her photo (optional)';
@@ -77,7 +81,7 @@ document.getElementById('photo').addEventListener('change',async e=>{
    const poll=setInterval(async()=>{
     const res=await (await fetch(BRIDGE+'/result?id='+id)).json();
     if(res.image){clearInterval(poll);
-     document.querySelector('.photo').src=res.image;
+     document.querySelector('.photo').src=res.image; localStorage.setItem('lds-hero',res.image);
      label.firstChild.textContent='✓ Hero picture ready';}
    },5000);
   }catch(err){label.firstChild.textContent='Please try again';}
@@ -88,4 +92,5 @@ document.getElementById('go').addEventListener('click',()=>{
  const n=kid.value.trim()||'Emma';
  const u=new SpeechSynthesisUtterance('Good morning, '+n+'! Ready for today\'s adventure?');
  u.lang='en-US';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);});
+kid.dispatchEvent(new Event('input'));
 </script></body></html>
