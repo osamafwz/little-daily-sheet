@@ -56,6 +56,13 @@ p,li{font-size:18px;line-height:1.5}
 .materials span{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:800}
 .recordbox{border:3px solid #C9D4BD;border-radius:16px;min-height:120px;padding:10px 14px}
 .staff{height:64px;margin:16px 0;border-top:2px solid #9AA98D;background:repeating-linear-gradient(to bottom,transparent 0,transparent 15px,#9AA98D 15px,#9AA98D 17px)}
+.notation{overflow-x:auto;padding:6px 0}.notation svg{max-width:100%;height:auto}
+.iconic{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0 8px;align-items:flex-end}
+.beat{width:62px;height:62px;border-radius:50%;border:3px solid var(--sage);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;background:var(--cream);text-align:center}
+.beat.high{transform:translateY(-16px);border-color:var(--clay)}
+.beat.low{transform:translateY(8px)}
+.beat.rest{border-style:dashed;opacity:.65}
+.beat small{font-size:11px;font-weight:700}
 .audiobox{border:2px solid var(--sage);background:var(--soft);border-radius:16px;padding:14px 18px;margin:14px 0}
 .audiobox audio{width:100%;margin-top:8px}
 .stars{font-size:27px;letter-spacing:7px;color:#D99A06}
@@ -494,10 +501,22 @@ function buildSaturday(){
       return '<div class="q"><p><b>'+(startAt+i+1)+'.</b> '+P(String(itemText(item)).replace(/^\d+[.)]\s*/,''))+'</p><span class="line"></span></div>';
     }).join('');
   }
+  var notationHtml='';
+  if(musicData&&musicData.abc&&!musicData.dictation){
+    notationHtml='<h2>Read the music</h2><div class="notation" id="notation" aria-label="Music notation for this week"></div>';
+  }else if(musicData&&musicData.iconic&&musicData.iconic.length){
+    notationHtml='<h2>Sing the pattern</h2><div class="iconic" aria-label="Iconic tone pattern">'+
+      musicData.iconic.map(function(b){
+        var lvl=(b&&b.level)||'mid';
+        return '<div class="beat '+esc(lvl)+'">'+esc((b&&b.label)||'')+
+          ((b&&b.beats&&Number(b.beats)>1)?'<small>hold '+esc(b.beats)+'</small>':'')+'</div>';
+      }).join('')+'</div>';
+  }
   page1=header(title,focusForDay())+
     (musicData?
       (musicData.notation?'<h2>Notation to know</h2><p>'+P(codeText(musicData.notation))+'</p>':'')+
       (musicData.tones?'<h2>Tones to sing</h2><p>'+P(codeText(musicData.tones))+'</p>':'')+
+      notationHtml+
       '<h2>'+esc(sheet&&sheet.title?personalize(sheet.title,name):'Listen, sing, play')+'</h2>'+
       (sheet&&sheet.instruction?'<p>'+P(sheet.instruction)+'</p>':'')+
       (firstItems.length?musicItems(firstItems,0):'')
@@ -523,6 +542,7 @@ function buildSaturday(){
   items.forEach(function(item,i){if(aText(item))lines.push((i+1)+'. '+personalize(aText(item),name));});
   if(!lines.length)lines.push('Open music work \u2014 praise steady beat, careful listening and brave singing. There is no single right pattern.');
   answerSections.push({title:'Music guide',lines:lines});
+  if(musicData&&musicData.dictation&&musicData.abc)answerSections.push({title:'Dictation notation (answer — screen only, never prints)',lines:[musicData.abc.replace(/\n/g,' ') ]});
   if(musicData&&codeText(musicData.codes))answerSections.push({title:'Music skills (NCAS)',lines:[codeText(musicData.codes)]});
 }
 
@@ -590,5 +610,18 @@ answerSections.map(function(sec){
 'Mark the day done above and it will light up on the <a href="child.html">child page</a>.</p>'+
 '</section>';
 applyPaper();
+/* Saturday notation: abcjs renders the written music (never hand-drawn). */
+if(day===6&&musicData&&musicData.abc){
+  var renderNotation=function(){
+    try{ABCJS.renderAbc('notation',musicData.abc,{responsive:'resize',scale:1.35,staffwidth:720,paddingtop:10,paddingbottom:10});}catch(e){}
+  };
+  if(window.ABCJS){renderNotation();}
+  else{
+    var sc=document.createElement('script');
+    sc.src='assets/abcjs-basic-min.js';
+    sc.onload=renderNotation;
+    document.body.appendChild(sc);
+  }
+}
 </script>
 </body></html>
