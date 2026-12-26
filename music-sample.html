@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday Music — Sample | Little Daily Sheet</title>
+<style>
+  :root{--cream:#FAF6EF;--ink:#33402E;--sage:#4F6B43;--clay:#B85C38}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif}
+  main{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-family:Fraunces,Georgia,serif;font-size:2rem;margin:.2em 0}
+  .sub{color:var(--sage);font-weight:700}
+  section.sheet{background:#fff;border:2px solid var(--sage);border-radius:16px;padding:20px;margin:24px 0}
+  section.sheet h2{font-family:Fraunces,Georgia,serif;margin:.1em 0 .3em}
+  .codes{font-size:.85rem;color:#5a6b54}
+  .notation{overflow-x:auto;padding:8px 0}
+  .notation svg{max-width:100%;height:auto}
+  .iconic{display:flex;gap:10px;flex-wrap:wrap;padding:12px 0}
+  .beat{width:64px;height:64px;border-radius:50%;border:3px solid var(--sage);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;background:var(--cream)}
+  .beat.high{transform:translateY(-14px);border-color:var(--clay)}
+  .beat small{font-size:.65rem;font-weight:700}
+  button.play{min-height:52px;padding:12px 22px;border:0;border-radius:999px;background:var(--sage);color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer}
+  button.play:active{background:var(--clay)}
+  .sign{display:flex;justify-content:space-between;gap:16px;margin-top:18px;font-size:.95rem}
+  .sign span{border-top:2px solid var(--ink);padding-top:4px;min-width:180px}
+  .stars{font-size:1.4rem;letter-spacing:.3em;color:var(--clay)}
+  @media print{
+    body{background:#fff}
+    main{max-width:none;padding:0}
+    .no-print{display:none!important}
+    section.sheet{border:1.5px solid #333;border-radius:0;page-break-after:always;margin:0;min-height:9.4in}
+    section.sheet:last-of-type{page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="sub">Little Daily Sheet · Saturday Music · Sample for preview</p>
+  <h1><span class="child-name">Your child</span>'s Saturday music</h1>
+  <p class="no-print">One sample Saturday per grade. Press play, sing and clap together. Print gives one page per grade.</p>
+
+  <section class="sheet" id="k">
+    <h2>Kindergarten — High and low: sol–mi–la</h2>
+    <p class="codes">NCAS MU:Cr1.1.Kb · MU:Pr4.2.Ka — iconic notation, no staff yet (sound before symbol).</p>
+    <p>Point to each circle and sing. High circles sing <b>sol</b> and <b>la</b>, low circles sing <b>mi</b>. Clap the steady beat.</p>
+    <div class="iconic" aria-label="Iconic tone pattern sol mi sol mi la sol mi">
+      <div class="beat high">sol<small>high</small></div>
+      <div class="beat">mi<small>low</small></div>
+      <div class="beat high">sol<small>high</small></div>
+      <div class="beat">mi<small>low</small></div>
+      <div class="beat high">la<small>higher</small></div>
+      <div class="beat high">sol<small>high</small></div>
+      <div class="beat">mi<small>low · hold</small></div>
+    </div>
+    <button class="play no-print" data-audio="assets/audio-sample/k-sample.mp3">▶ Play sol–mi–la</button>
+    <div class="sign"><span>Parent signature</span><div class="stars">☆ ☆ ☆</div></div>
+  </section>
+
+  <section class="sheet" id="g1">
+    <h2>Grade 1 — Ta, ti-ti and silence</h2>
+    <p class="codes">NCAS MU:Pr4.2.1b — quarter note, paired eighths, quarter rest; tones mi–sol–la.</p>
+    <p>Clap and say <b>ta</b> for a quarter note, <b>ti-ti</b> for two eighths, and freeze in the silence. Then sing mi–sol–la.</p>
+    <div class="notation" id="notation-g1"></div>
+    <button class="play no-print" data-audio="assets/audio-sample/g1-sample.mp3">▶ Play Grade 1 melody</button>
+    <div class="sign"><span>Parent signature</span><div class="stars">☆ ☆ ☆</div></div>
+  </section>
+
+  <section class="sheet" id="g2">
+    <h2>Grade 2 — Hot Cross Buns (half notes)</h2>
+    <p class="codes">NCAS MU:Pr4.2.2b — rhythmic and melodic reading; half note in 2/4; public-domain song, our own render.</p>
+    <p>Sing the words, then sing the note names. Hold the half notes for two beats: <i>Hot cross buns…</i></p>
+    <div class="notation" id="notation-g2"></div>
+    <button class="play no-print" data-audio="assets/audio-sample/g2-sample.mp3">▶ Play Hot Cross Buns</button>
+    <div class="sign"><span>Parent signature</span><div class="stars">☆ ☆ ☆</div></div>
+  </section>
+
+  <p class="codes">Notation rendered by abcjs 6.7.0 (MIT, Paul Rosen and Gregory Dyke). Audio rendered deterministically from the written notes, A4 = 440 Hz, verified note by note. Start at low volume.</p>
+</main>
+<script src="assets/abcjs-basic-min.js"></script>
+<script>
+(function(){
+  try{
+    var p=JSON.parse(localStorage.getItem('lds-profile')||'null');
+    if(p&&p.name){document.querySelectorAll('.child-name').forEach(function(el){el.textContent=p.name;});}
+  }catch(e){}
+  var opts={responsive:'resize',scale:1.35,staffwidth:720,paddingtop:10,paddingbottom:10};
+  ABCJS.renderAbc('notation-g1',
+    'X:1\nM:4/4\nL:1/4\nK:C\n"E"E "G"G "A"A "G"G | "E"E/2"E"E/2 "G"G z | "A"A "G"G "E"E2 |\n',opts);
+  ABCJS.renderAbc('notation-g2',
+    'X:1\nM:2/4\nL:1/4\nK:C\nE D | C2 | E D | C2 | C/2C/2C/2C/2 | D/2D/2D/2D/2 | E D | C2 |\n',opts);
+  var current=null;
+  document.querySelectorAll('button.play').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(current){current.pause();current.currentTime=0;}
+      current=new Audio(btn.getAttribute('data-audio'));
+      current.play();
+    });
+  });
+})();
+</script>
+</body>
+</html>
