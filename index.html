@@ -96,15 +96,20 @@ function nextName(){const v=document.getElementById('wname').value.trim();if(!v)
 function pick(k,v){profile[k]=v;save();step++;render();}
 function uploadPhoto(e){
  const f=e.target.files[0];if(!f)return;
- const reader=new FileReader();
- reader.onload=async()=>{
+ const img=new Image();
+ img.onload=async()=>{
+  const c=document.createElement('canvas');
+  const sc=Math.min(1,800/Math.max(img.width,img.height));
+  c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const photo=c.toDataURL('image/jpeg',.82);
   waiting(true);
   try{
-   const r=await fetch(BRIDGE+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:profile.name,symbol:profile.symbol,gender:profile.gender,age:profile.age,level:profile.level,photo:reader.result})});
+   const r=await fetch(BRIDGE+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:profile.name,symbol:profile.symbol,gender:profile.gender,age:profile.age,level:profile.level,photo:photo})});
    const {id}=await r.json();localStorage.setItem('lds-pending',id);poll(id);
   }catch(err){waiting(false);}
  };
- const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,800/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);reader.result=c.toDataURL('image/jpeg',.82);reader.onload();};img.src=URL.createObjectURL(f);
+ img.src=URL.createObjectURL(f);
 }
 function waiting(received){
  const n=first(profile.name), sym={star:'⭐',dino:'🦕',rocket:'🚀',butterfly:'🦋'}[profile.symbol]||'⭐';
