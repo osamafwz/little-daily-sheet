@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Child's Page — Little Daily Sheet</title>
+<meta name="description" content="Today's sheet, 36-week progress map and badges — saved only in your browser. No account, no ads.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6EF;--card:#FFFDF8;--ink:#33402E;--sage:#4F6B43;--sage-dark:#425C38;--sage-soft:#E8EFE1;--clay:#B85C38;--blush:#F6E3DA;--sun:#E9B44C;--line:#E3DAC8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:1080px;margin:auto;padding:0 22px 56px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+.logo{font-family:Fredoka;font-weight:600;font-size:27px;color:var(--ink);text-decoration:none}.logo em{color:var(--sage);font-style:normal}
+.pill{background:var(--sage-soft);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 18px 40px rgba(51,64,46,.10)}
+h1{font-family:Fredoka;font-weight:600;font-size:clamp(36px,4.6vw,54px);line-height:1.06;margin:10px 0}
+h2{font-family:Fredoka;font-weight:600;font-size:30px;margin:0 0 8px}
+.sub{font-size:19px;max-width:30em}
+.btn{display:inline-flex;align-items:center;min-height:58px;background:var(--clay);color:#fff;border:0;border-radius:999px;padding:15px 30px;font-family:Fredoka;font-weight:600;font-size:19px;cursor:pointer;text-decoration:none;box-shadow:0 12px 24px rgba(184,92,56,.28)}
+.btn:hover{background:#A34F2F}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:17px;min-height:52px;padding:12px 24px}
+.btn.sage{background:var(--sage);box-shadow:none}
+.heroimg{width:100%;max-height:460px;object-fit:contain;border-radius:22px;background:var(--sage-soft);display:block}
+.heroempty{border:3px dashed #C9D4BD;border-radius:22px;background:var(--sage-soft);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.heroempty b{font-family:Fredoka;font-weight:600;font-size:28px;color:var(--sage-dark)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin-top:24px}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px}
+.week{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px 10px;cursor:pointer;font:inherit;text-align:center;color:var(--ink)}
+.week b{font-family:Fredoka;font-weight:600;font-size:19px;display:block}
+.week .dots{letter-spacing:2px;font-size:13px;color:var(--sage)}
+.week small{display:block;font-weight:800;opacity:.65;font-size:12px}
+.week.partial{background:var(--sage-soft);border-color:#C9D4BD}
+.week.full{background:var(--sage);border-color:var(--sage);color:#fff}
+.week.full .dots{color:var(--sun)}
+.week.current{outline:3px solid var(--clay);outline-offset:2px}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.badge{border:2px solid var(--line);border-radius:18px;padding:16px;background:#fff}
+.badge .icon{font-size:30px;color:var(--sun);display:block}
+.badge b{font-family:Fredoka;font-weight:600;font-size:19px;display:block}
+.badge small{font-weight:700;opacity:.7}
+.badge.locked{opacity:.45}
+.badge.locked .icon{color:#B9B09A}
+.siblings{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sib{border:2px solid var(--line);background:#fff;border-radius:999px;padding:12px 22px;font:inherit;font-weight:800;cursor:pointer;min-height:52px;color:var(--ink)}
+.sib.active{background:var(--sage);border-color:var(--sage);color:#fff}
+textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:14px;font:inherit;font-size:14px;background:#fff;min-height:86px;word-break:break-all}
+label{font-weight:800;display:block;margin:16px 0 6px}
+select{font:inherit;font-weight:800;padding:12px 16px;border-radius:999px;border:2px solid var(--sage);background:#fff;min-height:52px;color:var(--ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.note{font-weight:700;opacity:.78}
+.status{font-weight:800;color:var(--sage-dark);min-height:1.4em}
+.danger{background:#fff;border:2px solid var(--clay);color:var(--clay);border-radius:999px;padding:12px 24px;font:inherit;font-weight:800;cursor:pointer;min-height:52px}
+footer{margin-top:34px;text-align:center;font-weight:700;opacity:.7}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:22px}.map{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:480px){.map{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><div class="wrap">
+<nav><a class="logo" href="index.html">Little Daily <em>Sheet</em></a><div class="pill">Free · No ads · No sign-up</div></nav>
+<div id="app"><noscript><p style="font-weight:800">Please turn on JavaScript to see this page.</p></noscript></div>
+<footer>Little Daily Sheet — 36 weeks of learning · Everything on this page is saved only in your browser.</footer>
+</div>
+<script>
+'use strict';
+var GRADE_LABEL={k:'Kindergarten',g1:'Grade 1',g2:'Grade 2'};
+var DAY_NAMES=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function store(key,fallback){try{var v=localStorage.getItem(key);return v==null?fallback:JSON.parse(v);}catch(e){return fallback;}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}}
+function clampInt(v,min,max,fallback){var n=parseInt(v,10);if(isNaN(n))return fallback;return Math.min(max,Math.max(min,n));}
+function normalizeGrade(v){
+  var s=String(v||'').trim().toLowerCase();
+  if(s==='k'||s==='kindergarten'||s==='kg')return 'k';
+  if(s==='g1'||s==='1'||s==='grade 1'||s==='grade1')return 'g1';
+  if(s==='g2'||s==='2'||s==='grade 2'||s==='grade2')return 'g2';
+  return null;
+}
+function firstName(p){return String((p&&p.name)||'').trim().split(/\s+/)[0]||'';}
+function todayDay(){var d=new Date().getDay();return (d>=1&&d<=5)?d:1;}
+function isWeekend(){var d=new Date().getDay();return d===0||d===6;}
+
+var profile=store('lds-profile',{});
+var progress=store('lds-progress',{});
+if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
+var children=store('lds-children',[]);
+if(!Array.isArray(children))children=[];
+var active=clampInt(localStorage.getItem('lds-active-child'),0,Math.max(0,children.length-1),0);
+var hero=localStorage.getItem('lds-hero')||'';
+
+function entryFromCurrent(){
+  var e={};for(var k in profile)e[k]=profile[k];
+  e.hero=hero||'';e.progress=progress;
+  return e;
+}
+function persistFamily(){
+  save('lds-children',children);
+  try{localStorage.setItem('lds-active-child',String(active));}catch(e){}
+}
+function syncFamily(){
+  var adding=localStorage.getItem('lds-adding-child')==='1';
+  if(firstName(profile)){
+    if(adding){
+      children.push(entryFromCurrent());active=children.length-1;
+      localStorage.removeItem('lds-adding-child');
+    }else if(!children.length){
+      children=[entryFromCurrent()];active=0;
+    }else{
+      var match=-1;
+      for(var i=0;i<children.length;i++){
+        if(firstName(children[i])===firstName(profile)&&normalizeGrade(children[i].level)===normalizeGrade(profile.level)){match=i;break;}
+      }
+      if(match>=0){active=match;children[active]=entryFromCurrent();}
+      else{
+        progress={};save('lds-progress',progress);
+        children.push(entryFromCurrent());active=children.length-1;
+      }
+    }
+  }
+  if(active>=children.length)active=Math.max(0,children.length-1);
+  persistFamily();
+}
+syncFamily();
+
+var name=firstName(profile);
+var grade=normalizeGrade(profile.level)||'k';
+var week=clampInt(profile.week,1,36,1);
+var day=todayDay();
+var pronouns=profile.gender==='boy'?{subj:'he',poss:'His'}:profile.gender==='girl'?{subj:'she',poss:'Her'}:{subj:'they',poss:'Their'};
+var paper=localStorage.getItem('lds-paper')==='A4'?'A4':'Letter';
+
+function weekDoneCount(g,w){
+  var c=0;for(var d=1;d<=5;d++)if(progress[g+'-'+w+'-'+d]===true)c++;
+  return c;
+}
+var counts=[];for(var w=1;w<=36;w++)counts.push(weekDoneCount(grade,w));
+var totalDone=counts.reduce(function(a,b){return a+b;},0);
+var fullWeeks=counts.filter(function(c){return c===5;}).length;
+var startedWeeks=counts.filter(function(c){return c>0;}).length;
+
+var BADGES=[
+  {icon:'\u2605',title:'First sheet',desc:'Finish the very first sheet',earned:totalDone>=1},
+  {icon:'\u2605',title:'Full week',desc:'Finish all 5 days in one week',earned:fullWeeks>=1},
+  {icon:'\u2605',title:'10 sheets',desc:'Finish 10 daily sheets',earned:totalDone>=10},
+  {icon:'\u2605',title:'4 full weeks',desc:'Finish 4 complete weeks',earned:fullWeeks>=4},
+  {icon:'\u2605',title:'25 sheets',desc:'Finish 25 daily sheets',earned:totalDone>=25},
+  {icon:'\u2605',title:'Halfway hero',desc:'Start 18 of the 36 weeks',earned:startedWeeks>=18},
+  {icon:'\u2605',title:'100 sheets',desc:'Finish 100 daily sheets',earned:totalDone>=100},
+  {icon:'\u2605',title:'Whole year',desc:'Finish all 36 full weeks',earned:fullWeeks>=36}
+];
+
+function openWeek(w){location.href='sheet.html?grade='+grade+'&week='+w+'&day='+day;}
+function switchChild(i){
+  if(i===active||!children[i])return;
+  children[active]=entryFromCurrent();
+  active=i;
+  var e=children[i],p={};
+  for(var k in e)if(k!=='hero'&&k!=='progress')p[k]=e[k];
+  profile=p;progress=(e.progress&&typeof e.progress==='object')?e.progress:{};
+  save('lds-profile',profile);save('lds-progress',progress);
+  try{
+    if(e.hero)localStorage.setItem('lds-hero',e.hero);else localStorage.removeItem('lds-hero');
+    localStorage.setItem('lds-customized','1');
+  }catch(err){}
+  persistFamily();
+  location.reload();
+}
+function addChild(){
+  if(firstName(profile)){children[active]=entryFromCurrent();persistFamily();}
+  ['lds-profile','lds-customized','lds-hero','lds-pending','lds-progress'].forEach(function(k){localStorage.removeItem(k);});
+  try{localStorage.setItem('lds-adding-child','1');}catch(e){}
+  location.href='index.html';
+}
+function changePaper(v){
+  paper=(v==='A4'?'A4':'Letter');
+  try{localStorage.setItem('lds-paper',paper);}catch(e){}
+  setStatus('Paper size saved: '+(paper==='Letter'?'US Letter':'A4')+'. Sheets will print at this size.');
+}
+function setStatus(msg){var el=document.getElementById('status');if(el)el.textContent=msg;}
+function encodeTransfer(obj){
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+}
+function decodeTransfer(code){
+  return JSON.parse(decodeURIComponent(escape(atob(String(code).trim()))));
+}
+function exportCode(){
+  if(firstName(profile))children[active]=entryFromCurrent();
+  return encodeTransfer({v:1,profile:profile,progress:progress,children:children,active:active,paper:paper});
+}
+function copyCode(){
+  var ta=document.getElementById('exportCode');
+  ta.value=exportCode();ta.select();
+  function done(){setStatus('Transfer code copied. Paste it on the new device to bring everything over.');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand('copy');done();}catch(e){setStatus('Select the code above and copy it.');}});
+  }else{
+    try{document.execCommand('copy');done();}catch(e){setStatus('Select the code above and copy it.');}
+  }
+}
+function importCode(){
+  var raw=document.getElementById('importCode').value;
+  var data;
+  try{data=decodeTransfer(raw);}catch(e){setStatus('That code does not look right. Please paste the whole transfer code and try again.');return;}
+  if(!data||typeof data!=='object'||!data.profile||typeof data.profile!=='object'){
+    setStatus('That code does not look right. Please paste the whole transfer code and try again.');return;
+  }
+  if(!confirm('Bring this family over? It will replace what is saved in this browser.'))return;
+  save('lds-profile',data.profile);
+  save('lds-progress',(data.progress&&typeof data.progress==='object')?data.progress:{});
+  var kids=Array.isArray(data.children)?data.children:[];
+  save('lds-children',kids);
+  var act=clampInt(data.active,0,Math.max(0,kids.length-1),0);
+  try{
+    localStorage.setItem('lds-active-child',String(act));
+    if(data.paper==='A4'||data.paper==='Letter')localStorage.setItem('lds-paper',data.paper);
+    if(kids[act]&&kids[act].hero)localStorage.setItem('lds-hero',kids[act].hero);else localStorage.removeItem('lds-hero');
+    if(firstName(data.profile))localStorage.setItem('lds-customized','1');
+    localStorage.removeItem('lds-adding-child');
+  }catch(e){}
+  location.reload();
+}
+function startOver(){
+  if(!confirm('Start over? This removes the saved children, progress and pictures from this browser.'))return;
+  var keys=[];
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('lds-')===0)keys.push(k);}
+  keys.forEach(function(k){localStorage.removeItem(k);});
+  location.href='index.html';
+}
+
+var sheetUrl='sheet.html?grade='+grade+'&week='+week+'&day='+day;
+var greeting=name?'Today\u2019s sheet, '+esc(name)+'!':'Today\u2019s sheet is ready!';
+var intro=name?
+  esc(name)+' is in '+GRADE_LABEL[grade]+', Week '+week+'. '+pronouns.poss+' sheet for '+(isWeekend()?'Monday':DAY_NAMES[day-1])+' is ready to print \u2014 about 10 calm minutes, finished with a coloring page.':
+  'Set up your child once and every sheet arrives with the right name, level and week. Nothing is sent to a server \u2014 it all stays in your browser.';
+var heroHtml=hero?
+  '<img class="heroimg" src="'+esc(hero)+'" alt="'+esc(name?name+'\u2019s hero picture':'Hero picture')+'">':
+  '<div class="heroempty"><b>'+(name?esc(name)+'\u2019s page':'Your child\u2019s page')+'</b><p class="note">Add a photo on the home page and a hero picture will appear here. No photo? No problem \u2014 everything else works the same.</p></div>';
+
+var mapHtml=counts.map(function(c,i){
+  var w=i+1;
+  var dots='';for(var d=1;d<=5;d++)dots+=(d<=c?'\u25CF':'\u25CB');
+  var cls='week'+(c===5?' full':c>0?' partial':'')+(w===week?' current':'');
+  return '<button class="'+cls+'" onclick="openWeek('+w+')" aria-label="Week '+w+', '+c+' of 5 days done'+(w===week?', current week':'')+'"><b>'+w+'</b><span class="dots">'+dots+'</span><small>'+c+'/5 days</small></button>';
+}).join('');
+
+var badgesHtml=BADGES.map(function(b){
+  return '<div class="badge'+(b.earned?'':' locked')+'"><span class="icon" aria-hidden="true">'+b.icon+'</span><b>'+esc(b.title)+'</b><small>'+esc(b.desc)+(b.earned?' \u00b7 Earned':'')+'</small></div>';
+}).join('');
+
+var siblingsHtml=children.map(function(c,i){
+  var label=firstName(c)||'Child '+(i+1);
+  var lvl=GRADE_LABEL[normalizeGrade(c.level)||'k'];
+  return '<button class="sib'+(i===active?' active':'')+'" onclick="switchChild('+i+')" aria-pressed="'+(i===active?'true':'false')+'">'+esc(label)+' \u00b7 '+esc(lvl)+'</button>';
+}).join('');
+
+document.title=(name?name+'\u2019s Page':'Your Child\u2019s Page')+' \u2014 Little Daily Sheet';
+document.getElementById('app').innerHTML=
+'<section class="hero"><div>'+
+'<div class="pill" style="display:inline-block">'+GRADE_LABEL[grade]+' \u00b7 Week '+week+' of 36 \u00b7 '+totalDone+' sheet'+(totalDone===1?'':'s')+' done</div>'+
+'<h1>'+greeting+'</h1><p class="sub">'+intro+'</p>'+
+'<div class="row">'+(name?
+  '<a class="btn" href="'+sheetUrl+'">Open '+(isWeekend()?'Monday\u2019s':'today\u2019s')+' sheet \u2192</a>':
+  '<a class="btn" href="index.html">Set up my child \u2192</a>')+
+'<a class="btn ghost" href="index.html">Home</a></div>'+
+'<p class="note" style="margin-top:16px">Monday teaches, Tuesday to Thursday practice, Friday shows what stuck. Mark each day done on the sheet and this page lights up.</p>'+
+'</div><div>'+heroHtml+'</div></section>'+
+
+'<section class="card"><h2>The 36-week map</h2>'+
+'<p class="note">'+(name?esc(name)+' is':'Your child is')+' on Week '+week+' of '+GRADE_LABEL[grade]+'. Tap any week to open its sheet. A full sage week means all 5 days are done.</p>'+
+'<div class="map">'+mapHtml+'</div></section>'+
+
+'<section class="card"><h2>Badges</h2><p class="note">Little milestones for '+(name?esc(name):'your child')+' \u2014 earned one calm sheet at a time.</p>'+
+'<div class="badges">'+badgesHtml+'</div></section>'+
+
+'<section class="card"><h2>Brothers &amp; sisters</h2>'+
+'<p class="note">Each child keeps a separate page, level and progress map in this browser.</p>'+
+'<div class="siblings">'+siblingsHtml+'<button class="sib" onclick="addChild()">+ Add a child</button></div></section>'+
+
+'<section class="card"><h2>Move to a new device</h2>'+
+'<p class="note">No account and no password \u2014 your transfer code carries the children, progress and settings. Keep it somewhere safe, like a note to yourself.</p>'+
+'<label for="exportCode">Your transfer code</label>'+
+'<textarea id="exportCode" readonly>'+esc(exportCode())+'</textarea>'+
+'<div class="row"><button class="btn sage" onclick="copyCode()">Copy transfer code</button></div>'+
+'<label for="importCode">Paste a transfer code from another device</label>'+
+'<textarea id="importCode" placeholder="Paste the whole code here"></textarea>'+
+'<div class="row"><button class="btn ghost" onclick="importCode()">Bring my family over</button></div>'+
+'<p class="status" id="status" role="status"></p></section>'+
+
+'<section class="card"><h2>Settings</h2>'+
+'<label for="paperSel">Printer paper size</label>'+
+'<select id="paperSel" onchange="changePaper(this.value)">'+
+'<option value="Letter"'+(paper==='Letter'?' selected':'')+'>US Letter</option>'+
+'<option value="A4"'+(paper==='A4'?' selected':'')+'>A4</option></select>'+
+'<p class="note">Chosen once, remembered here. Every sheet and coloring page adjusts automatically.</p>'+
+'<div class="row"><button class="danger" onclick="startOver()">Start over</button></div>'+
+'<p class="note">Start over removes the saved children, progress and pictures from this browser only.</p></section>';
+</script>
+</body></html>

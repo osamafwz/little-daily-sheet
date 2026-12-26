@@ -32,6 +32,35 @@ h1 .hl svg{position:absolute;left:0;bottom:-10px;width:100%}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.float{animation:none}}
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:34px}.scene .photo{height:380px}.owl{width:140px;left:-8px}.minisheet{right:8px}}
+
+/* lds-landing */
+.lds-section{padding:54px 0 8px}
+.lds-section h2{font-family:Fredoka;font-weight:600;font-size:clamp(30px,3.6vw,42px);line-height:1.12;margin:0 0 10px}
+.lds-section .lds-lead{font-size:19px;max-width:38em;margin:0 0 26px}
+.lds-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lds-step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.lds-step .lds-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--sage);color:#fff;font-family:Fredoka;font-weight:600;font-size:21px;margin-bottom:14px}
+.lds-step h3,.lds-grade h3{font-family:Fredoka;font-weight:600;font-size:24px;margin:0 0 8px}
+.lds-step p,.lds-grade p{margin:0;font-weight:600;opacity:.85}
+.lds-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lds-grade{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.lds-grade .lds-tag{align-self:flex-start;background:var(--sage-soft);color:var(--sage-dark);border-radius:999px;padding:5px 13px;font-weight:800;font-size:14px}
+.lds-grade .lds-links{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:8px}
+.lds-grade a{font-weight:800;color:var(--sage-dark)}
+.lds-grade a.lds-open{background:var(--clay);color:#fff;text-decoration:none;border-radius:999px;padding:11px 20px;min-height:48px;display:inline-flex;align-items:center}
+.lds-grade a.lds-child{border:2px solid var(--line);border-radius:999px;padding:11px 20px;min-height:48px;display:inline-flex;align-items:center;text-decoration:none;background:#fff}
+.lds-faq{display:grid;gap:12px;max-width:820px}
+.lds-faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.lds-faq summary{font-family:Fredoka;font-weight:600;font-size:20px;cursor:pointer}
+.lds-faq p{margin:10px 0 0;font-weight:600;opacity:.88}
+.lds-support{background:var(--sage-soft);border:1px solid #c9d4bd;border-radius:26px;padding:30px;margin:54px 0 10px}
+.lds-support h2{margin-bottom:8px}
+.lds-support p{font-size:18px;max-width:40em;margin:0 0 20px}
+.lds-amounts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lds-amounts button{min-height:58px;border-radius:999px;border:2px solid var(--sage);background:#fff;color:var(--sage-dark);font-family:Fredoka;font-weight:600;font-size:20px;padding:14px 30px;cursor:not-allowed;opacity:.75}
+.lds-soon{font-weight:800;background:#fff;border:2px dashed var(--sage);border-radius:999px;padding:12px 20px}
+.lds-footer{padding:36px 0 44px;text-align:center;font-weight:700;opacity:.72}
+@media(max-width:900px){.lds-steps,.lds-grades{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <nav><div class="logo">Little Daily <em>Sheet</em></div><div class="pill">Free · No ads · No sign-up</div></nav>
 <header class="hero">
@@ -51,7 +80,52 @@ h1 .hl svg{position:absolute;left:0;bottom:-10px;width:100%}
 <div class="float" style="top:-18px;left:38%">✏️</div>
 <div class="float" style="bottom:70px;right:-10px;animation-delay:1.2s">⭐</div>
 </div>
-</header></div>
+</header>
+<!-- lds-landing -->
+<section class="lds-section" aria-labelledby="lds-how">
+<h2 id="lds-how">How it works</h2>
+<p class="lds-lead">No prep, no account, no ads. Three small steps and the school day has a calm beginning.</p>
+<div class="lds-steps">
+<div class="lds-step"><span class="lds-num">1</span><h3>Tell us about your child</h3><p>First name, age, and where to start — Kindergarten, Grade 1, or Grade 2. A photo is optional and only turns into a hero picture for the page.</p></div>
+<div class="lds-step"><span class="lds-num">2</span><h3>Print today's sheet</h3><p>One sheet a day, about 10 minutes, with your child's name on it. Monday teaches, Tuesday to Thursday practice, Friday shows what stuck. An answer key waits on screen for you — it never prints.</p></div>
+<div class="lds-step"><span class="lds-num">3</span><h3>Color, sign, celebrate</h3><p>Every sheet ends with a full-page coloring reward from the same lesson, a parent signature line, and stars to color in. Mark the day done and watch the 36-week map light up.</p></div>
+</div>
+</section>
+
+<section class="lds-section" aria-labelledby="lds-grades">
+<h2 id="lds-grades">Pick a starting grade</h2>
+<p class="lds-lead">Each grade is a full 36-week year — reading, math, and a weekly topic that ties them together. Start at Week 1 or jump to where your child already is.</p>
+<div class="lds-grades">
+<div class="lds-grade"><span class="lds-tag">Ages 5–6</span><h3>Kindergarten</h3><p>First sounds and first words, counting and comparing, and gentle questions about the world — big print, short lines, lots of encouragement.</p><div class="lds-links"><a class="lds-open" href="sheet.html?grade=k&amp;week=1&amp;day=1">Open a sheet</a><a class="lds-child" href="child.html">Child page</a></div></div>
+<div class="lds-grade"><span class="lds-tag">Ages 6–7</span><h3>Grade 1</h3><p>Reading real little stories, writing words and sentences, adding and subtracting with confidence — one calm page at a time.</p><div class="lds-links"><a class="lds-open" href="sheet.html?grade=g1&amp;week=1&amp;day=1">Open a sheet</a><a class="lds-child" href="child.html">Child page</a></div></div>
+<div class="lds-grade"><span class="lds-tag">Ages 7–8</span><h3>Grade 2</h3><p>Longer stories, stronger spelling, two-digit math and early science thinking — still one sheet a day, still finished with coloring.</p><div class="lds-links"><a class="lds-open" href="sheet.html?grade=g2&amp;week=1&amp;day=1">Open a sheet</a><a class="lds-child" href="child.html">Child page</a></div></div>
+</div>
+</section>
+
+<section class="lds-section" aria-labelledby="lds-faq">
+<h2 id="lds-faq">Questions parents ask</h2>
+<div class="lds-faq">
+<details><summary>Is it really free?</summary><p>Yes. Every sheet, every coloring page, and every answer key is free — no ads, no sign-up, no trial that quietly ends. If it helps your family, there is a voluntary support box below. Nobody is ever required to give.</p></details>
+<details><summary>Do I need an account?</summary><p>No account and no password. Your child's name, level, and progress are saved only in your own browser on your device. Brothers and sisters each keep a separate page, and a transfer code on the child page moves everything to a new device.</p></details>
+<details><summary>What about the photo?</summary><p>The photo is always optional. If you add one, it is sent only to create your child's hero picture for the page; skip it and everything else works exactly the same.</p></details>
+<details><summary>What paper does it print on?</summary><p>US Letter by default, or A4 if that is what your printer uses. Choose once on the sheet or the child page and it is remembered. Each day prints as exactly two pages: the sheet, then the coloring reward.</p></details>
+<details><summary>We are starting in the middle of the year. Is that okay?</summary><p>Completely. Start at Week 1 or open any week from the 36-week map on the child page. The weeks build gently on each other, but no week locks you out of the next.</p></details>
+<details><summary>How long does a sheet take?</summary><p>About 10 minutes. Monday introduces the week's story and words together, Tuesday to Thursday are short practice, and Friday is a friendly check of what stuck — no hints, no pressure.</p></details>
+</div>
+</section>
+
+<section class="lds-support" aria-labelledby="lds-support">
+<h2 id="lds-support">Keep it free for every family</h2>
+<p>Little Daily Sheet has no ads and no paywall, and it will stay that way. If these calm ten minutes help your home, you may support the work with a small monthly gift. It is always voluntary — your sheets are free either way.</p>
+<div class="lds-amounts">
+<button type="button" disabled aria-disabled="true">$3 / month</button>
+<button type="button" disabled aria-disabled="true">$5 / month</button>
+<button type="button" disabled aria-disabled="true">$10 / month</button>
+<span class="lds-soon">Support link coming soon</span>
+</div>
+</section>
+<footer class="lds-footer">Little Daily Sheet — 36 weeks of learning · Free · No ads · No sign-up</footer>
+</div>
 <script>
 const BRIDGE='https://little-daily-sheet-hero.osamafwz.workers.dev';
 const profile=JSON.parse(localStorage.getItem('lds-profile')||'{}');
