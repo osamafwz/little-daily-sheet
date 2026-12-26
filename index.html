@@ -71,18 +71,18 @@ const BRIDGE='https://little-daily-sheet-hero.osamafwz.workers.dev';
 document.getElementById('photo').addEventListener('change',async e=>{
  const f=e.target.files[0]; if(!f)return;
  const label=document.querySelector('.cta label');
- label.firstChild.textContent='✨ Creating the hero picture…';
+ label.firstChild.textContent='✨ One moment — personalizing your page…';
  const reader=new FileReader();
  reader.onload=async()=>{
   try{
    const r=await fetch(BRIDGE+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({name:document.getElementById('kid').value.trim()||'Emma',photo:reader.result})});
-   const {id}=await r.json();
+   const {id}=await r.json(); localStorage.setItem('lds-pending',id);
    const poll=setInterval(async()=>{
     const res=await (await fetch(BRIDGE+'/result?id='+id)).json();
     if(res.image){clearInterval(poll);
-     document.querySelector('.photo').src=res.image; localStorage.setItem('lds-hero',res.image);
-     label.firstChild.textContent='✓ Hero picture ready';}
+     localStorage.setItem('lds-hero',res.image); localStorage.removeItem('lds-pending');
+     label.firstChild.textContent='✓ Ready! Refresh to see the hero picture';}
    },5000);
   }catch(err){label.firstChild.textContent='Please try again';}
  };
@@ -93,4 +93,14 @@ document.getElementById('go').addEventListener('click',()=>{
  const u=new SpeechSynthesisUtterance('Good morning, '+n+'! Ready for today\'s adventure?');
  u.lang='en-US';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);});
 kid.dispatchEvent(new Event('input'));
+const pendingId=localStorage.getItem('lds-pending');
+if(pendingId && !localStorage.getItem('lds-hero')){
+ const label=document.querySelector('.cta label');
+ label.firstChild.textContent='✨ One moment — personalizing your page…';
+ const poll=setInterval(async()=>{
+  try{const res=await (await fetch(BRIDGE+'/result?id='+pendingId)).json();
+  if(res.image){clearInterval(poll);localStorage.setItem('lds-hero',res.image);localStorage.removeItem('lds-pending');
+   label.firstChild.textContent='✓ Ready! Refresh to see the hero picture';}}catch(e){}
+ },5000);
+}
 </script></body></html>
