@@ -59,7 +59,8 @@ footer{margin-top:34px;text-align:center;font-weight:700;opacity:.7}
 <script>
 'use strict';
 var GRADE_LABEL={k:'Kindergarten',g1:'Grade 1',g2:'Grade 2'};
-var DAY_NAMES=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+var DAY_NAMES=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var DAY_KIND=['Writing','Puzzle','Math','Activity','Check + coloring','Music','Rest'];
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function store(key,fallback){try{var v=localStorage.getItem(key);return v==null?fallback:JSON.parse(v);}catch(e){return fallback;}}
@@ -73,8 +74,9 @@ function normalizeGrade(v){
   return null;
 }
 function firstName(p){return String((p&&p.name)||'').trim().split(/\s+/)[0]||'';}
-function todayDay(){var d=new Date().getDay();return (d>=1&&d<=5)?d:1;}
-function isWeekend(){var d=new Date().getDay();return d===0||d===6;}
+/* Monday=1 ... Saturday=6 (music), Sunday=7 (rest). */
+function todayDay(){var d=new Date().getDay();return d===0?7:d;}
+function isRestDay(){return todayDay()===7;}
 
 var profile=store('lds-profile',{});
 var progress=store('lds-progress',{});
@@ -126,26 +128,35 @@ var pronouns=profile.gender==='boy'?{subj:'he',poss:'His'}:profile.gender==='gir
 var paper=localStorage.getItem('lds-paper')==='A4'?'A4':'Letter';
 
 function weekDoneCount(g,w){
-  var c=0;for(var d=1;d<=5;d++)if(progress[g+'-'+w+'-'+d]===true)c++;
+  var c=0;for(var d=1;d<=6;d++)if(progress[g+'-'+w+'-'+d]===true)c++;
   return c;
 }
 var counts=[];for(var w=1;w<=36;w++)counts.push(weekDoneCount(grade,w));
 var totalDone=counts.reduce(function(a,b){return a+b;},0);
-var fullWeeks=counts.filter(function(c){return c===5;}).length;
+var fullWeeks=counts.filter(function(c){return c===6;}).length;
 var startedWeeks=counts.filter(function(c){return c>0;}).length;
+var streak=(function(){
+  var seq=[];
+  for(var w=1;w<=36;w++)for(var d=1;d<=6;d++)seq.push(progress[grade+'-'+w+'-'+d]===true);
+  var idx=(week-1)*6+Math.min(day,6)-1;
+  if(!seq[idx])idx--; /* today not done yet does not break the streak */
+  var n=0;while(idx>=0&&seq[idx]){n++;idx--;}
+  return n;
+})();
 
 var BADGES=[
   {icon:'\u2605',title:'First sheet',desc:'Finish the very first sheet',earned:totalDone>=1},
-  {icon:'\u2605',title:'Full week',desc:'Finish all 5 days in one week',earned:fullWeeks>=1},
+  {icon:'\u2605',title:'Full week',desc:'Finish all 6 sheet days in one week, Saturday music included',earned:fullWeeks>=1},
   {icon:'\u2605',title:'10 sheets',desc:'Finish 10 daily sheets',earned:totalDone>=10},
   {icon:'\u2605',title:'4 full weeks',desc:'Finish 4 complete weeks',earned:fullWeeks>=4},
   {icon:'\u2605',title:'25 sheets',desc:'Finish 25 daily sheets',earned:totalDone>=25},
   {icon:'\u2605',title:'Halfway hero',desc:'Start 18 of the 36 weeks',earned:startedWeeks>=18},
   {icon:'\u2605',title:'100 sheets',desc:'Finish 100 daily sheets',earned:totalDone>=100},
-  {icon:'\u2605',title:'Whole year',desc:'Finish all 36 full weeks',earned:fullWeeks>=36}
+  {icon:'\u2605',title:'Music maker',desc:'Finish 10 Saturday music sheets',earned:(function(){var n=0;for(var w=1;w<=36;w++)if(progress[grade+'-'+w+'-6']===true)n++;return n>=10;})()},
+  {icon:'\u2605',title:'Whole year',desc:'Finish all 36 full weeks \u2014 216 sheet days',earned:fullWeeks>=36}
 ];
 
-function openWeek(w){location.href='sheet.html?grade='+grade+'&week='+w+'&day='+day;}
+function openWeek(w){location.href='sheet.html?grade='+grade+'&week='+w+'&day='+(day===7?1:day);}
 function switchChild(i){
   if(i===active||!children[i])return;
   children[active]=entryFromCurrent();
@@ -224,9 +235,12 @@ function startOver(){
 }
 
 var sheetUrl='sheet.html?grade='+grade+'&week='+week+'&day='+day;
-var greeting=name?'Today\u2019s sheet, '+esc(name)+'!':'Today\u2019s sheet is ready!';
+var mondayUrl='sheet.html?grade='+grade+'&week='+(week<36?week+1:36)+'&day=1';
+var greeting=isRestDay()?(name?'Rest today, '+esc(name)+'.':'Sunday is for rest.'):(name?'Today\u2019s sheet, '+esc(name)+'!':'Today\u2019s sheet is ready!');
 var intro=name?
-  esc(name)+' is in '+GRADE_LABEL[grade]+', Week '+week+'. '+pronouns.poss+' sheet for '+(isWeekend()?'Monday':DAY_NAMES[day-1])+' is ready to print \u2014 about 10 calm minutes, finished with a coloring page.':
+  (isRestDay()?
+    esc(name)+' is in '+GRADE_LABEL[grade]+', Week '+week+'. Sunday has no sheet to print \u2014 rest, play and read for joy. Monday\u2019s writing sheet is ready when you are.':
+    esc(name)+' is in '+GRADE_LABEL[grade]+', Week '+week+'. '+pronouns.poss+' '+DAY_NAMES[day-1]+' '+DAY_KIND[day-1].toLowerCase()+' sheet is ready to print \u2014 two calm pages, with the answer key on screen for you.'):
   'Set up your child once and every sheet arrives with the right name, level and week. Nothing is sent to a server \u2014 it all stays in your browser.';
 var heroHtml=hero?
   '<img class="heroimg" src="'+esc(hero)+'" alt="'+esc(name?name+'\u2019s hero picture':'Hero picture')+'">':
@@ -234,9 +248,9 @@ var heroHtml=hero?
 
 var mapHtml=counts.map(function(c,i){
   var w=i+1;
-  var dots='';for(var d=1;d<=5;d++)dots+=(d<=c?'\u25CF':'\u25CB');
-  var cls='week'+(c===5?' full':c>0?' partial':'')+(w===week?' current':'');
-  return '<button class="'+cls+'" onclick="openWeek('+w+')" aria-label="Week '+w+', '+c+' of 5 days done'+(w===week?', current week':'')+'"><b>'+w+'</b><span class="dots">'+dots+'</span><small>'+c+'/5 days</small></button>';
+  var dots='';for(var d=1;d<=6;d++)dots+=(progress[grade+'-'+w+'-'+d]===true?'\u25CF':'\u25CB');
+  var cls='week'+(c===6?' full':c>0?' partial':'')+(w===week?' current':'');
+  return '<button class="'+cls+'" onclick="openWeek('+w+')" aria-label="Week '+w+', '+c+' of 6 sheet days done, Saturday is music'+(w===week?', current week':'')+'"><b>'+w+'</b><span class="dots">'+dots+'</span><small>'+c+'/6 days \u00b7 Sat music</small></button>';
 }).join('');
 
 var badgesHtml=BADGES.map(function(b){
@@ -252,17 +266,19 @@ var siblingsHtml=children.map(function(c,i){
 document.title=(name?name+'\u2019s Page':'Your Child\u2019s Page')+' \u2014 Little Daily Sheet';
 document.getElementById('app').innerHTML=
 '<section class="hero"><div>'+
-'<div class="pill" style="display:inline-block">'+GRADE_LABEL[grade]+' \u00b7 Week '+week+' of 36 \u00b7 '+totalDone+' sheet'+(totalDone===1?'':'s')+' done</div>'+
+'<div class="pill" style="display:inline-block">'+GRADE_LABEL[grade]+' \u00b7 Week '+week+' of 36 \u00b7 '+totalDone+' sheet'+(totalDone===1?'':'s')+' done'+(streak>1?' \u00b7 '+streak+'-day streak':'')+'</div>'+
 '<h1>'+greeting+'</h1><p class="sub">'+intro+'</p>'+
 '<div class="row">'+(name?
-  '<a class="btn" href="'+sheetUrl+'">Open '+(isWeekend()?'Monday\u2019s':'today\u2019s')+' sheet \u2192</a>':
+  (isRestDay()?
+    '<a class="btn" href="'+mondayUrl+'">See Monday\u2019s sheet \u2192</a><a class="btn ghost" href="'+sheetUrl+'">Sunday rest page</a>':
+    '<a class="btn" href="'+sheetUrl+'">Open today\u2019s '+DAY_KIND[day-1].toLowerCase()+' sheet \u2192</a>'):
   '<a class="btn" href="index.html">Set up my child \u2192</a>')+
 '<a class="btn ghost" href="index.html">Home</a></div>'+
-'<p class="note" style="margin-top:16px">Monday teaches, Tuesday to Thursday practice, Friday shows what stuck. Mark each day done on the sheet and this page lights up.</p>'+
+'<p class="note" style="margin-top:16px">Monday writing, Tuesday puzzle, Wednesday math, Thursday activity, Friday check and coloring, Saturday music \u2014 and Sunday rest, with no sheet to print. Mark each day done on the sheet and this page lights up.</p>'+
 '</div><div>'+heroHtml+'</div></section>'+
 
 '<section class="card"><h2>The 36-week map</h2>'+
-'<p class="note">'+(name?esc(name)+' is':'Your child is')+' on Week '+week+' of '+GRADE_LABEL[grade]+'. Tap any week to open its sheet. A full sage week means all 5 days are done.</p>'+
+'<p class="note">'+(name?esc(name)+' is':'Your child is')+' on Week '+week+' of '+GRADE_LABEL[grade]+'. Each week has 6 sheet days \u2014 the sixth dot is Saturday music; Sunday is rest. Tap any week to open its sheet. A full sage week means all 6 days are done.</p>'+
 '<div class="map">'+mapHtml+'</div></section>'+
 
 '<section class="card"><h2>Badges</h2><p class="note">Little milestones for '+(name?esc(name):'your child')+' \u2014 earned one calm sheet at a time.</p>'+

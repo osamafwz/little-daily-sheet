@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Today's Sheet — Little Daily Sheet</title>
-<meta name="description" content="Free daily worksheet for Kindergarten to Grade 2. One calm sheet a day, no ads, no sign-up.">
+<meta name="description" content="Free weekly worksheets for Kindergarten to Grade 2: Monday writing, Tuesday puzzle, Wednesday math, Thursday activity, Friday check and coloring, Saturday music, Sunday rest. No ads, no sign-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#FAF6EF;--card:#FFFDF8;--ink:#33402E;--sage:#4F6B43;--sage-dark:#425C38;--soft:#E8EFE1;--clay:#B85C38;--sun:#E9B44C;--line:#E3DAC8;--page-h:259mm}
@@ -18,54 +18,83 @@ button{border:0;padding:12px 20px;cursor:pointer}
 .done-btn{background:var(--soft);border:2px solid var(--sage);color:var(--sage-dark)}
 .done-btn[aria-pressed="true"]{background:var(--sage);color:#fff}
 select{padding:11px 14px;border:2px solid var(--sage);background:#fff;color:var(--ink)}
-.page{background:#fff;max-width:860px;margin:0 auto 26px;padding:36px 44px;border-radius:18px;box-shadow:0 10px 34px rgba(51,64,46,.12);display:flex;flex-direction:column}
+.page{background:#fff;max-width:860px;margin:0 auto 26px;padding:34px 42px;border-radius:18px;box-shadow:0 10px 34px rgba(51,64,46,.12);display:flex;flex-direction:column}
 .kicker{display:inline-block;align-self:flex-start;background:var(--soft);color:var(--sage-dark);font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px}
-h1{font-family:Fredoka;font-weight:600;font-size:38px;line-height:1.08;margin:12px 0 4px}
+h1{font-family:Fredoka;font-weight:600;font-size:37px;line-height:1.08;margin:12px 0 4px}
 .sub{font-size:17px;margin:0 0 6px}
-.focus{font-size:14px;font-weight:800;color:var(--sage-dark);margin:0 0 14px}
-.meta{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
-.meta div{flex:1;min-width:160px;border:2px dashed #C9D4BD;border-radius:14px;padding:10px 14px;font-weight:700}
+.focus{font-size:14px;font-weight:800;color:var(--sage-dark);margin:0 0 10px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.meta div{flex:1;min-width:150px;border:2px dashed #C9D4BD;border-radius:14px;padding:9px 14px;font-weight:700}
 .meta span{display:block;font-size:12px;color:var(--sage);text-transform:uppercase;letter-spacing:.06em}
-h2{font-family:Fredoka;font-weight:600;font-size:23px;margin:20px 0 8px}
+.meta .stars-note{display:block;font-size:12px;color:#6B7A63;text-transform:none;letter-spacing:0}
+h2{font-family:Fredoka;font-weight:600;font-size:23px;margin:18px 0 8px}
+h3{font-family:Fredoka;font-weight:600;font-size:19px;margin:14px 0 6px}
 p,li{font-size:18px;line-height:1.5}
 .story{background:var(--cream);border-radius:16px;padding:14px 20px}
 .story p{margin:0}
+.task{border:2px dashed var(--sun);background:#FDF6E3;border-radius:16px;padding:12px 18px;margin-top:14px}
+.task p{margin:0}
+.grownup{border:2px solid var(--clay);background:#FBEEE7;border-radius:16px;padding:12px 18px;margin:14px 0}
+.grownup p{margin:0;font-weight:700}
 .words{display:flex;flex-wrap:wrap;gap:10px}
 .word{border:2px solid var(--line);border-radius:14px;padding:8px 14px 6px;text-align:center;min-width:92px}
 .word b{font-size:21px;display:block;letter-spacing:.02em}
-.word i{display:block;border-bottom:3px dotted #C9D4BD;height:30px}
+.word i{display:block;border-bottom:3px dotted #C9D4BD;height:28px}
 .q{margin:12px 0}.q p{margin:0}
 .box{display:inline-block;width:62px;height:48px;border:3px solid var(--ink);border-radius:12px;vertical-align:middle;margin:0 6px}
-.line{display:block;border-bottom:3px solid #C9D4BD;height:40px;margin:6px 0}
-.bonus{border:2px dashed var(--sun);background:#FDF6E3;border-radius:16px;padding:12px 18px;margin-top:18px}
-.bonus p{margin:0}
-.stars{font-size:28px;letter-spacing:8px;color:#D99A06}
-.sign{display:flex;gap:12px;margin-top:22px}
-.sign div{flex:1;border:2px dashed #C9D4BD;border-radius:14px;padding:12px 14px;font-weight:700;min-height:70px}
-.foot{margin-top:auto;padding-top:18px;font-size:13px;color:#6B7A63;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.line{display:block;border-bottom:3px solid #C9D4BD;height:38px;margin:6px 0}
+.write-row{border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:10px 0}
+.write-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;align-items:end}
+.write-grid small,.write-stack small{display:block;font-size:12px;font-weight:800;color:var(--sage);text-transform:uppercase;letter-spacing:.05em}
+.model{font-size:30px;font-weight:800;letter-spacing:.04em;line-height:1.15}
+.trace{font-size:30px;font-weight:800;letter-spacing:.08em;color:#C4CDB8;line-height:1.15;border-bottom:3px dotted #C9D4BD}
+.copyline{border-bottom:3px solid #C9D4BD;height:38px}
+.memoryline{border-bottom:3px dashed var(--sun);height:38px}
+.seq{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.seq div{border:2px dashed #C9D4BD;border-radius:14px;padding:10px 12px;min-height:104px;font-weight:800}
+.materials{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.materials span{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:800}
+.recordbox{border:3px solid #C9D4BD;border-radius:16px;min-height:120px;padding:10px 14px}
+.staff{height:64px;margin:16px 0;border-top:2px solid #9AA98D;background:repeating-linear-gradient(to bottom,transparent 0,transparent 15px,#9AA98D 15px,#9AA98D 17px)}
+.audiobox{border:2px solid var(--sage);background:var(--soft);border-radius:16px;padding:14px 18px;margin:14px 0}
+.audiobox audio{width:100%;margin-top:8px}
+.stars{font-size:27px;letter-spacing:7px;color:#D99A06}
+.sign{display:flex;gap:12px;margin-top:20px}
+.sign div{flex:1;border:2px dashed #C9D4BD;border-radius:14px;padding:12px 14px;font-weight:700;min-height:68px}
+.foot{margin-top:auto;padding-top:16px;font-size:13px;color:#6B7A63;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .coloring img{width:100%;display:block;object-fit:contain}
-.placeholder{border:3px dashed #C9D4BD;border-radius:20px;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;min-height:420px}
-.placeholder b{font-family:Fredoka;font-weight:600;font-size:30px;color:var(--sage-dark)}
-.placeholder p{font-weight:700;opacity:.75;max-width:26em}
+.placeholder{border:3px dashed #C9D4BD;border-radius:20px;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 24px;min-height:400px}
+.placeholder b{font-family:Fredoka;font-weight:600;font-size:29px;color:var(--sage-dark)}
+.placeholder p{font-weight:700;opacity:.75;max-width:28em}
+.rest{text-align:center;align-items:center}
+.rest h1{font-size:44px}
+.rest .big{font-size:21px;max-width:30em}
+.rest .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.rest a.btn{background:var(--clay);color:#fff;text-decoration:none;border-radius:999px;padding:14px 26px;min-height:54px;display:inline-flex;align-items:center}
+.rest a.btn.ghostlink{background:#fff;color:var(--sage-dark);border:2px solid var(--sage)}
 .answer{max-width:860px;margin:0 auto 44px;background:var(--soft);border-radius:18px;padding:22px 28px}
 .answer h2{margin-top:0}
 .answer li{margin:6px 0}
-.dense h1{font-size:32px}.dense h2{font-size:20px;margin:14px 0 6px}.dense p,.dense li{font-size:16px;line-height:1.42}
-.dense .meta{margin-bottom:12px}.dense .q{margin:8px 0}.dense .line{height:32px}.dense .box{width:54px;height:42px}
-.dense .word b{font-size:18px}.dense .word i{height:24px}.dense .sign div{min-height:58px}
+.dense h1{font-size:32px}.dense h2{font-size:20px;margin:13px 0 6px}.dense p,.dense li{font-size:16px;line-height:1.42}
+.dense .meta{margin-bottom:10px}.dense .q{margin:8px 0}.dense .line{height:31px}.dense .box{width:54px;height:42px}
+.dense .word b{font-size:18px}.dense .word i{height:22px}.dense .sign div{min-height:56px}
+.dense .model,.dense .trace{font-size:25px}.dense .copyline,.dense .memoryline{height:32px}
 .xdense h1{font-size:28px}.xdense h2{font-size:18px;margin:10px 0 4px}.xdense p,.xdense li{font-size:15px;line-height:1.36}
-.xdense .meta{margin:8px 0}.xdense .meta div{padding:7px 12px}.xdense .q{margin:6px 0}.xdense .line{height:27px}
-.xdense .box{width:48px;height:36px;border-width:2px}.xdense .word{min-width:78px;padding:5px 10px 4px}.xdense .word b{font-size:16px}.xdense .word i{height:19px}
-.xdense .story{padding:10px 16px}.xdense .bonus{margin-top:12px;padding:9px 14px}.xdense .sign{margin-top:14px}.xdense .sign div{min-height:50px;padding:9px 12px}
-.xdense .stars{font-size:22px}
-@media(max-width:640px){.page{padding:26px 20px;margin:0 10px 20px}.answer{margin:0 10px 36px}h1{font-size:31px}}
+.xdense .meta{margin:8px 0}.xdense .meta div{padding:7px 12px}.xdense .q{margin:6px 0}.xdense .line{height:26px}
+.xdense .box{width:48px;height:36px;border-width:2px}.xdense .word{min-width:76px;padding:5px 10px 4px}.xdense .word b{font-size:16px}.xdense .word i{height:18px}
+.xdense .story{padding:10px 16px}.xdense .task,.xdense .grownup{margin-top:10px;padding:9px 14px}
+.xdense .sign{margin-top:12px}.xdense .sign div{min-height:48px;padding:9px 12px}
+.xdense .stars{font-size:21px}.xdense .model,.xdense .trace{font-size:21px}
+.xdense .copyline,.xdense .memoryline{height:27px}.xdense .write-row{padding:7px 11px;margin:7px 0}
+.xdense .seq div{min-height:78px}.xdense .recordbox{min-height:84px}.xdense .staff{height:52px;margin:10px 0}
+@media(max-width:640px){.page{padding:26px 20px;margin:0 10px 20px}.answer{margin:0 10px 36px}h1{font-size:30px}.write-grid{grid-template-columns:1fr 1fr}.seq{grid-template-columns:1fr}}
 @media print{
  body{background:#fff}
  .bar,.answer,.no-print{display:none!important}
  .page{box-shadow:none;border-radius:0;max-width:none;margin:0;padding:6mm 4mm;height:var(--page-h);overflow:hidden;page-break-after:always;break-after:page}
  .page:last-of-type{page-break-after:auto;break-after:auto}
- .coloring img{height:calc(var(--page-h) - 52mm)}
- .placeholder{min-height:0;height:calc(var(--page-h) - 52mm)}
+ .coloring img{height:calc(var(--page-h) - 58mm)}
+ .placeholder{min-height:0;height:calc(var(--page-h) - 58mm)}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style></head><body>
@@ -73,11 +102,24 @@ p,li{font-size:18px;line-height:1.5}
 <script src="data-k.js"></script>
 <script src="data-g1.js"></script>
 <script src="data-g2.js"></script>
+<script src="data-days-k.js"></script>
+<script src="data-days-g1.js"></script>
+<script src="data-days-g2.js"></script>
+<script src="data-music.js"></script>
 <script>
 'use strict';
 var GRADE_LABEL={k:'Kindergarten',g1:'Grade 1',g2:'Grade 2'};
-var DAY_NAMES=['Monday','Tuesday','Wednesday','Thursday','Friday'];
-var DAY_KIND=['Learn together','Practice','Practice','Practice','Show what you know'];
+var DAY_NAMES=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var DAY_KIND=['Writing day','Puzzle day','Math day','Activity day','Show what you know + coloring','Music day','Rest day'];
+var RHYTHM=[
+ 'Learn the story together, then write \u2014 about 10\u201315 minutes.',
+ 'Read the story again and solve today\u2019s puzzle \u2014 about 8\u201312 minutes.',
+ 'Retell the story, then do the math \u2014 about 10\u201315 minutes.',
+ 'Read with expression, then try the activity \u2014 about 10\u201320 minutes.',
+ 'Show what you remember, check it together right away, then color \u2014 about 10 minutes plus coloring.',
+ 'Listen, sing, clap and read music together \u2014 about 10\u201315 minutes.',
+ 'No sheet today. Rest, play, and read for joy.'
+];
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function store(key,fallback){try{var v=localStorage.getItem(key);return v==null?fallback:JSON.parse(v);}catch(e){return fallback;}}
@@ -89,7 +131,8 @@ function normalizeGrade(v){
   if(s==='g2'||s==='2'||s==='grade 2'||s==='grade2')return 'g2';
   return null;
 }
-function todayDay(){var d=new Date().getDay();return (d>=1&&d<=5)?d:1;}
+/* Monday=1 ... Saturday=6, Sunday=7 (rest). */
+function todayDay(){var d=new Date().getDay();return d===0?7:d;}
 function firstName(profile){return String((profile&&profile.name)||'').trim().split(/\s+/)[0]||'';}
 function personalize(text,name){
   var out=String(text==null?'':text);
@@ -99,53 +142,52 @@ function personalize(text,name){
 }
 function asList(v){if(Array.isArray(v))return v;if(v==null||v==='')return[];return[v];}
 function codeText(v){return asList(v).join(', ');}
-function wordText(w){if(w&&typeof w==='object')return w.word||w.w||w.text||'';return w;}
-function qText(item){if(item&&typeof item==='object')return item.q||item.question||item.text||'';return item;}
-function aText(item){if(item&&typeof item==='object')return item.a!=null?item.a:(item.answer!=null?item.answer:'');return '';}
-function rotate(arr,count,offset){
-  if(!arr.length||count<=0)return[];
-  if(arr.length<=count)return arr.slice();
-  var out=[];for(var i=0;i<count;i++)out.push(arr[(offset+i)%arr.length]);
-  return out;
+function itemText(item){
+  if(item&&typeof item==='object')return item.q||item.question||item.text||item.item||item.word||item.prompt||item.label||item.title||'';
+  return item==null?'':item;
 }
-function pickForDay(day,words,math,questions){
-  if(day===1)return{words:words.slice(),math:math.slice(0,3),questions:questions.slice(0,2)};
-  if(day===5)return{words:words.slice(),math:math.slice(),questions:questions.slice()};
-  var step=day-2;
-  var wc=Math.max(1,Math.ceil(words.length/2));
-  return{
-    words:rotate(words,wc,step*wc),
-    math:rotate(math,Math.min(4,math.length),step*4),
-    questions:rotate(questions,Math.min(3,questions.length),step*3)
-  };
+function aText(item){
+  if(item&&typeof item==='object')return item.a!=null?item.a:(item.answer!=null?item.answer:'');
+  return '';
+}
+function findWeek(container,w){
+  if(!container)return null;
+  var weeks=Array.isArray(container)?container:container.weeks;
+  if(!Array.isArray(weeks))return null;
+  for(var i=0;i<weeks.length;i++){if(weeks[i]&&Number(weeks[i].week)===w)return weeks[i];}
+  return weeks[w-1]||null;
 }
 
 var profile=store('lds-profile',{});
 var params=new URLSearchParams(location.search);
 var grade=normalizeGrade(params.get('grade'))||normalizeGrade(profile.level)||'k';
 var week=clampInt(params.get('week'),1,36,clampInt(profile.week,1,36,1));
-var day=clampInt(params.get('day'),1,5,todayDay());
+var day=clampInt(params.get('day'),1,7,todayDay());
 var name=firstName(profile);
-var data={k:window.LDS_K,g1:window.LDS_G1,g2:window.LDS_G2}[grade];
-var weekData=null;
-if(data&&Array.isArray(data.weeks)){
-  for(var wi=0;wi<data.weeks.length;wi++){if(Number(data.weeks[wi].week)===week){weekData=data.weeks[wi];break;}}
-  if(!weekData)weekData=data.weeks[week-1]||null;
-}
+var isRest=day===7;
+
+var weekData=findWeek({k:window.LDS_K,g1:window.LDS_G1,g2:window.LDS_G2}[grade],week);
 var missing=!weekData;
-if(missing)weekData={week:week,topic:'This week is coming soon',story:'This week\u2019s sheet is being prepared. Please check back soon \u2014 every other week is ready to print.',words:[],mathProblems:[],questions:[],phonicsFocus:'',mathFocus:''};
+if(missing)weekData={week:week,topic:'This week is coming soon',story:'This week\u2019s sheet is being prepared. Please check back soon \u2014 every other week is ready to print.',words:[],sightWords:[],mathProblems:[],questions:[],phonicsFocus:'',mathFocus:''};
+/* New day/music data loads if present; the sheet degrades gracefully without it. */
+var daysData=findWeek({k:window.LDS_DAYS_K,g1:window.LDS_DAYS_G1,g2:window.LDS_DAYS_G2}[grade],week);
+var musicData=null;
+if(window.LDS_MUSIC&&typeof window.LDS_MUSIC==='object')musicData=findWeek(window.LDS_MUSIC[grade],week);
+
 var topic=personalize(String(weekData.topic||'Today\u2019s adventure').replace(/^[A-Za-z]+:\s*/,'').replace(/\s*\(\d+\/\d+\)\s*$/,''),name);
-var words=asList(weekData.words).map(wordText).filter(Boolean); if(weekData.sightWords&&weekData.sightWords.length)words=words.concat(weekData.sightWords);
+var words=asList(weekData.words).map(itemText).filter(Boolean);
+if(weekData.sightWords&&weekData.sightWords.length)words=words.concat(asList(weekData.sightWords).map(itemText).filter(Boolean));
 var math=asList(weekData.mathProblems);
 var questions=asList(weekData.questions);
-var shown=pickForDay(day,words,math,questions);
 var progress=store('lds-progress',{});
 var progressKey=grade+'-'+week+'-'+day;
-var isDone=progress[progressKey]===true;
+var isDone=!isRest&&progress[progressKey]===true;
 var paper=localStorage.getItem('lds-paper')==='A4'?'A4':'Letter';
+var padWeek=(week<10?'0':'')+week;
+var coloringSrc='assets/coloring/'+grade+'-w'+padWeek+'.jpg';
 
 function applyPaper(){
-  localStorage.setItem('lds-paper',paper);
+  try{localStorage.setItem('lds-paper',paper);}catch(e){}
   document.documentElement.style.setProperty('--page-h',paper==='A4'?'281mm':'259mm');
   var st=document.getElementById('pagesize');
   if(!st){st=document.createElement('style');st.id='pagesize';document.head.appendChild(st);}
@@ -154,15 +196,22 @@ function applyPaper(){
 function go(g,w,d){location.search='?grade='+g+'&week='+w+'&day='+d;}
 function changeGrade(v){go(v,week,day);}
 function changeWeek(v){go(grade,clampInt(v,1,36,1),day);}
-function changeDay(v){go(grade,week,clampInt(v,1,5,1));}
+function changeDay(v){go(grade,week,clampInt(v,1,7,1));}
+/* Prev/next step through the six sheet days: Saturday -> next Monday,
+   Monday -> previous Saturday. From Sunday rest, next is Monday. */
 function stepDay(delta){
-  var w=week,d=day+delta;
-  if(d>5){if(w<36){w++;d=1;}else d=5;}
-  if(d<1){if(w>1){w--;d=5;}else d=1;}
+  var w=week,d=day;
+  if(isRest){d=delta>0?1:6;if(delta>0&&w<36)w++;}
+  else{
+    d=day+delta;
+    if(d>6){if(w<36){w++;d=1;}else d=6;}
+    if(d<1){if(w>1){w--;d=6;}else d=1;}
+  }
   go(grade,w,d);
 }
 function changePaper(v){paper=(v==='A4'?'A4':'Letter');applyPaper();}
 function toggleDone(){
+  if(isRest)return;
   var p=store('lds-progress',{});
   if(p[progressKey])delete p[progressKey];else p[progressKey]=true;
   try{localStorage.setItem('lds-progress',JSON.stringify(p));}catch(e){}
@@ -176,96 +225,369 @@ function coloringError(img){
   d.innerHTML='<b>Coloring page coming</b><p>The coloring page for this week is on its way. '+(name?esc(name)+' can':'You can')+' draw a picture about '+esc(topic)+' here today.</p>';
   img.parentNode.replaceChild(d,img);
 }
-
 function options(values,current,labelFn){
   return values.map(function(v){return '<option value="'+esc(v)+'"'+(String(v)===String(current)?' selected':'')+'>'+esc(labelFn(v))+'</option>';}).join('');
 }
 function range(n){var a=[];for(var i=1;i<=n;i++)a.push(i);return a;}
-
-var totalShown=shown.words.length+shown.math.length+shown.questions.length;
-var density=totalShown>18?' xdense':(totalShown>13?' dense':'');
-var rhythmLine=day===1?'Learn it together, step by step \u2014 about 10 minutes.':
-  day===5?'Show what you know. Try each one on your own \u2014 about 10 minutes.':
-  'A little practice makes it stick \u2014 about 10 minutes.';
-var focusBits=[];
-if(day!==5){
-  if(weekData.phonicsFocus)focusBits.push('Reading: '+personalize(weekData.phonicsFocus,name));
-  if(weekData.mathFocus)focusBits.push('Math: '+personalize(weekData.mathFocus,name));
+function P(text){return esc(personalize(text,name));}
+function comingSoon(what){
+  return '<div class="placeholder" style="min-height:260px"><b>'+esc(what)+' is coming soon</b>'+
+    '<p>This part of Week '+week+' is being prepared. The rest of today\u2019s sheet is ready to use.</p></div>';
 }
-var num=0;
-var mathHtml=shown.math.map(function(item){
-  num++;
-  return '<div class="q"><p><b>'+num+'.</b> '+esc(personalize(qText(item),name))+' <span class="box" aria-hidden="true"></span></p></div>';
-}).join('');
-var questionsHtml=shown.questions.map(function(item){
-  num++;
-  return '<div class="q"><p><b>'+num+'.</b> '+esc(personalize(qText(item),name))+'</p><span class="line"></span>'+(day===1?'<span class="line"></span>':'')+'</div>';
-}).join('');
-var wordsHtml=shown.words.map(function(w){
-  return '<div class="word"><b>'+esc(personalize(w,name))+'</b><i></i></div>';
-}).join('');
-var wordHeading=day===1?'Say it, read it, write it':(day===5?'Write each word':'Word practice');
-var storyHeading=day===1?'Read together':(day===5?'Read, then answer':'Read it again');
-var padWeek=(week<10?'0':'')+week;
-var coloringSrc='assets/coloring/'+grade+'-w'+padWeek+'.jpg';
+function signBlock(extra){
+  return '<div class="sign"><div>Parent signature<br><br>________________________</div>'+
+    '<div>'+(extra||('Great job today'+(name?', '+esc(name):'')+'!'))+'<br><span class="stars">\u2606 \u2606 \u2606</span></div></div>';
+}
+function foot(pageNo){
+  return '<div class="foot"><span>Little Daily Sheet \u2014 36 weeks of learning</span>'+
+    '<span>Free \u00b7 No ads \u00b7 No sign-up</span><span>Page '+pageNo+' of 2</span></div>';
+}
+function header(title,focusBits){
+  return '<span class="kicker">'+esc(GRADE_LABEL[grade])+' \u00b7 Week '+week+' \u00b7 '+DAY_NAMES[day-1]+' \u2014 '+DAY_KIND[day-1]+'</span>'+
+  '<h1>'+esc(title)+'</h1>'+
+  '<p class="sub">Today\u2019s sheet is ready'+(name?', '+esc(name):'')+'. '+RHYTHM[day-1]+'</p>'+
+  (focusBits&&focusBits.length?'<p class="focus">'+esc(focusBits.join(' \u00b7 '))+'</p>':'')+
+  '<div class="meta"><div><span>Name</span>'+(name?esc(name):'________________')+'</div>'+
+  '<div><span>Date</span>____ / ____ / ________</div>'+
+  '<div><span>My stars</span><span class="stars">\u2606 \u2606 \u2606</span><span class="stars-note">Color a star for each part you finish \u2014 this is your progress record.</span></div></div>';
+}
+function storyBlock(heading){
+  if(!weekData.story)return '';
+  return '<h2>'+heading+'</h2><div class="story"><p>'+P(weekData.story)+'</p></div>';
+}
+function wordsBlock(heading){
+  if(!words.length)return '';
+  return '<h2>'+heading+'</h2><div class="words">'+words.map(function(w){
+    return '<div class="word"><b>'+P(w)+'</b><i></i></div>';
+  }).join('')+'</div>';
+}
+function questionsBlock(list,heading,lines){
+  if(!list.length)return '';
+  var html='<h2>'+heading+'</h2>';
+  list.forEach(function(item,i){
+    html+='<div class="q"><p><b>'+(i+1)+'.</b> '+P(itemText(item))+'</p>';
+    for(var l=0;l<(lines||1);l++)html+='<span class="line"></span>';
+    html+='</div>';
+  });
+  return html;
+}
+function mathBlock(list,heading,startAt){
+  if(!list.length)return '';
+  var html='<h2>'+heading+'</h2>';
+  list.forEach(function(item,i){
+    html+='<div class="q"><p><b>'+((startAt||0)+i+1)+'.</b> '+P(itemText(item))+
+      ' <span class="box" aria-hidden="true"></span></p></div>';
+  });
+  return html;
+}
+function focusForDay(){
+  var bits=[];
+  if(day===6){
+    if(musicData&&musicData.notation)bits.push('Notation: '+personalize(codeText(musicData.notation),name));
+    if(musicData&&musicData.tones)bits.push('Tones: '+personalize(codeText(musicData.tones),name));
+    return bits;
+  }
+  if(day!==5){
+    if(weekData.phonicsFocus)bits.push('Reading: '+personalize(weekData.phonicsFocus,name));
+    if(weekData.mathFocus)bits.push('Math: '+personalize(weekData.mathFocus,name));
+  }
+  return bits;
+}
 
-var answers=[];
-shown.math.forEach(function(item,i){answers.push({n:i+1,a:aText(item)});});
-shown.questions.forEach(function(item,i){answers.push({n:shown.math.length+i+1,a:aText(item)});});
-var codes=[];
-if(codeText(weekData.elaCodes))codes.push('ELA '+codeText(weekData.elaCodes));
-if(codeText(weekData.mathCodes))codes.push('Math '+codeText(weekData.mathCodes));
-if(codeText(weekData.ngssCodes))codes.push('Science '+codeText(weekData.ngssCodes));
+/* ---------- Page builders, one distinct pair per day ---------- */
+var page1='',page2='',answerSections=[],density=' xdense';
 
-document.title='Today\u2019s Sheet'+(name?', '+name:'')+' \u2014 Little Daily Sheet';
+function buildMonday(){
+  var writing=daysData&&daysData.writing;
+  page1=header(topic,focusForDay())+
+    storyBlock('Read together')+
+    '<div class="task"><p><b>Grown-up model, then echo:</b> read the story aloud slowly, pointing to each word. '+
+    (name?esc(name)+' echoes':'Your child echoes')+' each sentence after you. Then read it once more together.</p></div>'+
+    wordsBlock('Say it, read it, write it')+
+    foot(1);
+  var items=writing?asList(writing.items).map(itemText).filter(Boolean):[];
+  if(!items.length)items=(name?[name]:[]).concat(words.slice(0,5));
+  items=items.slice(0,6);
+  var rows=items.map(function(it){
+    var t=personalize(it,name);
+    var lab=t.match(/^(model|trace|copy|cover[^:]*|from memory|sentence[^:]*)\s*:\s*([\s\S]*)$/i);
+    if(lab){
+      var kind=lab[1].toLowerCase(),body=lab[2];
+      if(kind==='model')return '<div class="write-row write-stack"><small>Model \u2014 read it, start at the left</small><div class="model" style="font-size:24px">'+esc(body)+'</div><small>Trace it</small><div class="trace" style="font-size:24px">'+esc(body)+'</div></div>';
+      if(kind==='trace')return '<div class="write-row write-stack"><small>Trace it</small><div class="trace" style="font-size:24px">'+esc(body)+'</div></div>';
+      if(kind==='copy')return '<div class="write-row write-stack"><small>Copy it \u2014 '+esc(body)+'</small><div class="copyline"></div></div>';
+      if(kind.indexOf('cover')===0||kind==='from memory')return '<div class="write-row write-stack"><small>Cover the model \u2014 write it from memory</small><div class="memoryline"></div></div>';
+      return '<div class="write-row write-stack"><small>'+esc(lab[1])+'</small><p style="margin:4px 0">'+esc(body)+'</p><div class="copyline"></div><div class="copyline"></div></div>';
+    }
+    if(t.length>14){
+      return '<div class="write-row write-stack"><small>Model \u2014 read it</small><div class="model" style="font-size:22px">'+esc(t)+'</div>'+
+        '<small>Trace it</small><div class="trace" style="font-size:22px">'+esc(t)+'</div>'+
+        '<small>Copy it</small><div class="copyline"></div>'+
+        '<small>Cover the model \u2014 write it from memory</small><div class="memoryline"></div></div>';
+    }
+    return '<div class="write-row"><div class="write-grid">'+
+      '<div><small>Model</small><div class="model">'+esc(t)+'</div></div>'+
+      '<div><small>Trace</small><div class="trace">'+esc(t)+'</div></div>'+
+      '<div><small>Copy</small><div class="copyline"></div></div>'+
+      '<div><small>From memory</small><div class="memoryline"></div></div>'+
+      '</div></div>';
+  }).join('');
+  page2='<span class="kicker">Monday \u00b7 Writing</span>'+
+    '<h1>'+esc(writing&&writing.title?personalize(writing.title,name):'Write it step by step')+'</h1>'+
+    '<p class="sub">'+P(writing&&writing.instruction?writing.instruction:
+      'Look at the model. Trace it, copy it, then cover the model and write it from memory. Start at the left and take your time.')+'</p>'+
+    rows+signBlock()+foot(2);
+  answerSections.push({title:'Writing',lines:[
+    writing&&writing.answer?personalize(writing.answer,name):
+    'Check each model word: '+items.map(function(it){return personalize(it,name);}).join(', ')+'. Praise correct letter starts and spacing before fixing anything.']});
+  if(words.length)answerSections.push({title:'Words this week',lines:[words.map(function(w){return personalize(w,name);}).join(', ')]});
+}
+
+function buildTuesday(){
+  var puzzle=daysData&&daysData.puzzle;
+  page1=header(topic,focusForDay())+
+    storyBlock('Read it again')+
+    '<div class="task"><p><b>Pattern hunt:</b> read the story again together. Hunt for '+
+    (weekData.phonicsFocus?'\u201C'+P(weekData.phonicsFocus)+'\u201D':'this week\u2019s sound pattern')+
+    ' \u2014 point to it or circle it every time you find it in the story and in the words below.</p></div>'+
+    wordsBlock('Words to hunt in')+
+    foot(1);
+  var items=puzzle?asList(puzzle.items):[];
+  var body;
+  if(items.length){
+    body=items.map(function(item,i){
+      return '<div class="q"><p><b>'+(i+1)+'.</b> '+P(String(itemText(item)).replace(/^\d+[.)]\s*/,''))+'</p><span class="line"></span></div>';
+    }).join('');
+  }else if(words.length){
+    /* Graceful fallback: missing-first-letter puzzle from this week's words. */
+    items=words.slice(0,6).map(function(w){
+      var t=personalize(w,name);
+      return {q:'What letter is missing?  _'+t.slice(1)+'   (say the word slowly)',a:t.charAt(0)+' \u2014 '+t};
+    });
+    body=items.map(function(item,i){
+      return '<div class="q"><p><b>'+(i+1)+'.</b> '+esc(item.q)+'</p><span class="line"></span></div>';
+    }).join('');
+  }else body=comingSoon('Tuesday\u2019s puzzle');
+  page2='<span class="kicker">Tuesday \u00b7 Puzzle'+(puzzle&&puzzle.format?' \u00b7 '+esc(personalize(puzzle.format,name)):'')+'</span>'+
+    '<h1>'+esc(puzzle&&puzzle.title?personalize(puzzle.title,name):'Puzzle time')+'</h1>'+
+    '<p class="sub">'+P(puzzle&&puzzle.instruction?puzzle.instruction:'Solve each one and write your answer on the line. Say each word slowly \u2014 your ears know the answer.')+'</p>'+
+    body+signBlock()+foot(2);
+  var lines=items.map(function(item,i){return (i+1)+'. '+personalize(aText(item)||'(open answer \u2014 accept a sensible try)',name);});
+  if(puzzle&&puzzle.answer)lines.push(personalize(puzzle.answer,name));
+  answerSections.push({title:'Puzzle answers',lines:lines.length?lines:['No puzzle answers loaded yet.']});
+  if(puzzle&&codeText(puzzle.codes))answerSections.push({title:'Puzzle skills',lines:[codeText(puzzle.codes)]});
+}
+
+function buildWednesday(){
+  page1=header(topic,focusForDay())+
+    '<h2>Tell the story back</h2>'+
+    '<p>No need to read it again first. '+(name?esc(name)+', tell':'Tell')+' a grown-up what happened, in order:</p>'+
+    '<div class="seq"><div>First\u2026</div><div>Next\u2026</div><div>Last\u2026</div></div>'+
+    questionsBlock(questions.slice(0,3),'Think and write',1)+
+    foot(1);
+  page2='<span class="kicker">Wednesday \u00b7 Math</span>'+
+    '<h1>Math adventure</h1>'+
+    '<p class="sub">'+(weekData.mathFocus?P(weekData.mathFocus)+'. ':'')+
+    'Show your thinking with drawings or counters if you like, then write each answer in its box.</p>'+
+    (math.length?mathBlock(math.slice(0,6),'Solve all six',0):comingSoon('Wednesday\u2019s math'))+
+    signBlock()+foot(2);
+  answerSections.push({title:'Math answers',lines:math.slice(0,6).map(function(item,i){
+    return (i+1)+'. '+personalize(aText(item),name);})});
+  answerSections.push({title:'Story questions',lines:questions.slice(0,3).map(function(item,i){
+    return (i+1)+'. '+personalize(aText(item),name);})});
+}
+
+function buildThursday(){
+  var act=daysData&&daysData.activity;
+  page1=header(topic,focusForDay())+
+    storyBlock('Read it with expression')+
+    '<div class="task"><p><b>Phrasing practice:</b> read the story once more, a little faster and smoother. '+
+    'Pause at each period, and make your voice sound like the story feels.</p></div>'+
+    questionsBlock(questions.slice(0,3),'Think and talk, then write',1)+
+    foot(1);
+  var body='';
+  if(act){
+    var materials=asList(act.materials).map(itemText).filter(Boolean);
+    if(materials.length)body+='<h3>You will need</h3><div class="materials">'+
+      materials.map(function(m){return '<span>'+P(m)+'</span>';}).join('')+'</div>';
+    body+='<div class="grownup"><p>Grown-up needed: please stay with '+(name?esc(name):'your child')+
+      ' for this activity and check every material is safe before you begin.</p></div>';
+    body+='<h3>1. Predict</h3><p>What do you think will happen? Draw or write your guess.</p><span class="line"></span>';
+    var steps=asList(act.steps).map(itemText).filter(Boolean);
+    if(steps.length)body+='<h3>2. Do it</h3><ol>'+steps.map(function(s){return '<li>'+P(s)+'</li>';}).join('')+'</ol>';
+    body+='<h3>3. Record what happened</h3>'+
+      (act.record?'<p>'+P(asList(act.record).map(itemText).join(' '))+'</p>':'')+
+      '<div class="recordbox"></div>';
+    body+='<h3>4. Label it</h3><p>I noticed\u2026</p><span class="line"></span>';
+    if(act.alternative)body+='<div class="task"><p><b>No materials? No problem:</b> '+P(act.alternative)+'</p></div>';
+  }else{
+    body='<div class="grownup"><p>Grown-up needed: please stay with '+(name?esc(name):'your child')+' for this activity.</p></div>'+
+      comingSoon('Thursday\u2019s activity')+
+      '<h3>While you wait \u2014 predict, do, record</h3>'+
+      '<p>Look at something near you connected to '+esc(topic)+'. What do you predict you will notice?</p><span class="line"></span>'+
+      '<p>Now look closely and record what you see:</p><div class="recordbox"></div>'+
+      '<div class="task"><p><b>No materials? No problem:</b> draw and label what you observed instead.</p></div>';
+  }
+  page2='<span class="kicker">Thursday \u00b7 Activity</span>'+
+    '<h1>'+esc(act&&act.title?personalize(act.title,name):'Try it and see')+'</h1>'+
+    '<p class="sub">'+P(act&&act.instruction?act.instruction:'Predict first, then do it, record what happens, and label your work.')+'</p>'+
+    body+signBlock()+foot(2);
+  var lines=[];
+  if(act&&act.answer)lines.push(personalize(act.answer,name));
+  else lines.push('Open activity \u2014 praise careful predicting, observing and recording; there is no single right drawing.');
+  answerSections.push({title:'Activity guide',lines:lines});
+  if(act&&codeText(act.codes))answerSections.push({title:'Activity skills',lines:[codeText(act.codes)]});
+  answerSections.push({title:'Story questions',lines:questions.slice(0,3).map(function(item,i){
+    return (i+1)+'. '+personalize(aText(item),name);})});
+}
+
+function buildFriday(){
+  var fri=daysData&&daysData.friday;
+  var dictation=fri?asList(fri.dictation).map(itemText).filter(Boolean):[];
+  var dictCount=dictation.length||Math.min(4,words.length);
+  var mathSample=math.slice(0,3),qSample=questions.slice(0,2);
+  var dictLines='';
+  for(var i=0;i<dictCount;i++)dictLines+='<div class="q"><p><b>'+(i+1)+'.</b></p><span class="line"></span></div>';
+  page1=header(topic,[])+
+    '<h2>Listen and write</h2>'+
+    '<p>A grown-up reads each word slowly, twice. '+(name?esc(name)+' writes':'Write')+' what '+(name?esc(name)+' hears':'you hear')+' \u2014 no peeking at Monday\u2019s words.</p>'+
+    (dictCount?dictLines:'<p>Dictation words are coming soon.</p>')+
+    mathBlock(mathSample,'Math check',dictCount)+
+    questionsBlock(qSample,'Story check',1)+
+    (fri&&fri.prompt?'<h2>One more thing</h2><p>'+P(fri.prompt)+'</p><span class="line"></span><span class="line"></span>':'')+
+    '<div class="grownup"><p>Check it together right away: mark what is right first, fix each miss kindly together, '+
+    'and let anything missed come back for practice next week. No score, no timer, no pressure.</p></div>'+
+    signBlock('Checked together today'+(name?', '+esc(name):'')+'!')+
+    foot(1);
+  page2='<span class="kicker">Friday \u00b7 Your coloring page</span>'+
+    '<h1>Color '+esc(topic)+(name?', '+esc(name):'')+'!</h1>'+
+    '<p class="sub">This picture is yours because you did the week\u2019s work \u2014 it is given whatever the check showed, and it is never withheld for a wrong answer. Color it however you like.</p>'+
+    '<img src="'+coloringSrc+'" alt="Coloring page about '+esc(topic)+'" onerror="coloringError(this)">'+
+    foot(2);
+  var lines=[];
+  lines.push('Dictation: '+(dictation.length?dictation.map(function(w){return personalize(w,name);}).join(', '):
+    words.slice(0,dictCount).map(function(w){return personalize(w,name);}).join(', ')));
+  mathSample.forEach(function(item,i){lines.push('Math '+(dictCount+i+1)+'. '+personalize(aText(item),name));});
+  qSample.forEach(function(item,i){lines.push('Story '+(i+1)+'. '+personalize(aText(item),name));});
+  if(fri&&fri.answer)lines.push(personalize(fri.answer,name));
+  answerSections.push({title:'Friday check answers',lines:lines});
+}
+
+function buildSaturday(){
+  var sheet=musicData&&musicData.sheet;
+  var items=sheet?asList(sheet.items):[];
+  var split=Math.ceil(items.length/2);
+  var firstItems=items.slice(0,split),restItems=items.slice(split);
+  var title=musicData&&musicData.topic?personalize(musicData.topic,name):'Music together';
+  var audioHtml='';
+  if(musicData&&musicData.audio){
+    audioHtml='<div class="audiobox no-print"><b>'+esc(musicData.audioLabel?personalize(musicData.audioLabel,name):'Listen together')+'</b>'+
+      '<audio controls preload="none" src="'+esc(musicData.audio)+'" onerror="this.nextElementSibling.hidden=false"></audio>'+
+      '<p hidden style="margin:8px 0 0;font-weight:700">This listening track is still being prepared \u2014 sing and clap the patterns together today.</p>'+
+      '<p style="margin:8px 0 0;font-weight:700">Start at a low volume. This player is on screen only \u2014 it never prints.</p></div>';
+  }else{
+    audioHtml='<div class="audiobox no-print"><b>Listening track coming soon</b>'+
+      '<p style="margin:8px 0 0;font-weight:700">This week\u2019s audio is being prepared and checked. Sing, clap and read the notation below together today.</p></div>';
+  }
+  function musicItems(list,startAt){
+    return list.map(function(item,i){
+      return '<div class="q"><p><b>'+(startAt+i+1)+'.</b> '+P(String(itemText(item)).replace(/^\d+[.)]\s*/,''))+'</p><span class="line"></span></div>';
+    }).join('');
+  }
+  page1=header(title,focusForDay())+
+    (musicData?
+      (musicData.notation?'<h2>Notation to know</h2><p>'+P(codeText(musicData.notation))+'</p>':'')+
+      (musicData.tones?'<h2>Tones to sing</h2><p>'+P(codeText(musicData.tones))+'</p>':'')+
+      '<h2>'+esc(sheet&&sheet.title?personalize(sheet.title,name):'Listen, sing, play')+'</h2>'+
+      (sheet&&sheet.instruction?'<p>'+P(sheet.instruction)+'</p>':'')+
+      (firstItems.length?musicItems(firstItems,0):'')
+      :comingSoon('Saturday music'))+
+    audioHtml+
+    '<div class="task"><p><b>To listen:</b> open this Saturday sheet on the Little Daily Sheet website and press play above. '+
+    'No instrument is needed \u2014 voices, clapping and household sounds are enough.</p></div>'+
+    '<p class="focus">Music processes (creating, performing, responding, connecting) follow the national NCAS music standards; '+
+    'the notation-and-tones ladder follows the Texas TEKS music standards.</p>'+
+    foot(1);
+  page2='<span class="kicker">Saturday \u00b7 Music practice</span>'+
+    '<h1>Write the music</h1>'+
+    '<p class="sub">Write or draw your own pattern using '+
+    (musicData&&musicData.tones?P(codeText(musicData.tones)):'today\u2019s tones')+'.</p>'+
+    (restItems.length?musicItems(restItems,split):'')+
+    '<h3>Notation practice</h3><span class="line"></span><span class="line"></span><span class="line"></span>'+
+    '<h3>My own pattern</h3><span class="line"></span><span class="line"></span>'+
+    '<p>Perform it for your family, then ask a grown-up to sign below.</p>'+
+    signBlock('Family concert done'+(name?', '+esc(name):'')+'!')+
+    foot(2);
+  var lines=[];
+  if(musicData&&musicData.answer)lines.push(personalize(musicData.answer,name));
+  items.forEach(function(item,i){if(aText(item))lines.push((i+1)+'. '+personalize(aText(item),name));});
+  if(!lines.length)lines.push('Open music work \u2014 praise steady beat, careful listening and brave singing. There is no single right pattern.');
+  answerSections.push({title:'Music guide',lines:lines});
+  if(musicData&&codeText(musicData.codes))answerSections.push({title:'Music skills (NCAS)',lines:[codeText(musicData.codes)]});
+}
+
+function buildRest(){
+  var nextMondayWeek=week<36?week+1:36;
+  page1='<section class="page rest" aria-label="Sunday rest page">'+
+    '<span class="kicker">'+esc(GRADE_LABEL[grade])+' \u00b7 Week '+week+' \u00b7 Sunday \u2014 Rest day</span>'+
+    '<h1>Rest today'+(name?', '+esc(name):'')+'.</h1>'+
+    '<p class="big">Sunday has no sheet to print. Play, rest, read a favorite book for joy, '+
+    'and sing a song you love. Monday\u2019s writing sheet will be ready when you are.</p>'+
+    '<p class="big">Six calm sheets a week is plenty: writing, puzzle, math, activity, '+
+    'Friday\u2019s check and coloring, and Saturday music.</p>'+
+    '<div class="row"><a class="btn" href="sheet.html?grade='+grade+'&amp;week='+nextMondayWeek+'&amp;day=1">See Monday\u2019s sheet \u2192</a>'+
+    '<a class="btn ghostlink" href="child.html">Child page</a></div>'+
+    '<div class="foot" style="width:100%"><span>Little Daily Sheet \u2014 36 weeks of learning</span>'+
+    '<span>Free \u00b7 No ads \u00b7 No sign-up</span><span>Sunday \u00b7 Rest</span></div>'+
+    '</section>';
+  page2='';
+  answerSections.push({title:'Sunday',lines:['No answer key today \u2014 Sunday is for rest.']});
+}
+
+if(day===1)buildMonday();
+else if(day===2)buildTuesday();
+else if(day===3)buildWednesday();
+else if(day===4)buildThursday();
+else if(day===5)buildFriday();
+else if(day===6)buildSaturday();
+else buildRest();
+
+var totalLen=page1.length+page2.length;
+density=totalLen>4200?' xdense':(totalLen>3000?' dense':'');
+var weekCodes=[];
+if(codeText(weekData.elaCodes))weekCodes.push('ELA '+codeText(weekData.elaCodes));
+if(codeText(weekData.mathCodes))weekCodes.push('Math '+codeText(weekData.mathCodes));
+if(codeText(weekData.ngssCodes))weekCodes.push('Science '+codeText(weekData.ngssCodes));
+if(weekCodes.length&&!isRest)answerSections.push({title:'This week\u2019s skills',lines:[weekCodes.join(' \u00b7 ')]});
+
+document.title=(isRest?'Sunday Rest':'Today\u2019s Sheet')+(name?', '+name:'')+' \u2014 Little Daily Sheet';
 document.getElementById('app').innerHTML=
 '<div class="bar no-print"><a class="logo" href="index.html">Little Daily <em>Sheet</em></a><div class="controls">'+
 '<select aria-label="Grade" onchange="changeGrade(this.value)">'+options(['k','g1','g2'],grade,function(v){return GRADE_LABEL[v];})+'</select>'+
 '<select aria-label="Week" onchange="changeWeek(this.value)">'+options(range(36),week,function(v){return 'Week '+v;})+'</select>'+
-'<select aria-label="Day" onchange="changeDay(this.value)">'+options(range(5),day,function(v){return DAY_NAMES[v-1];})+'</select>'+
-'<button class="ghost" onclick="stepDay(-1)" aria-label="Previous day">\u2190</button>'+
-'<button class="ghost" onclick="stepDay(1)" aria-label="Next day">\u2192</button>'+
-'<select aria-label="Paper size" onchange="changePaper(this.value)">'+options(['Letter','A4'],paper,function(v){return v==='Letter'?'US Letter':'A4';})+'</select>'+
+'<select aria-label="Day" onchange="changeDay(this.value)">'+options(range(7),day,function(v){return DAY_NAMES[v-1]+(v===6?' \u00b7 Music':v===7?' \u00b7 Rest':'');})+'</select>'+
+'<button class="ghost" onclick="stepDay(-1)" aria-label="Previous sheet day">\u2190</button>'+
+'<button class="ghost" onclick="stepDay(1)" aria-label="Next sheet day">\u2192</button>'+
+(isRest?'':'<select aria-label="Paper size" onchange="changePaper(this.value)">'+options(['Letter','A4'],paper,function(v){return v==='Letter'?'US Letter':'A4';})+'</select>'+
 '<button id="doneBtn" class="done-btn" aria-pressed="'+(isDone?'true':'false')+'" onclick="toggleDone()">'+(isDone?'\u2713 Day done':'Mark day done')+'</button>'+
-'<button class="ghost" onclick="document.getElementById(\'ans\').scrollIntoView({behavior:\'smooth\'})">Answer key</button>'+
+'<button class="ghost" onclick="document.getElementById(\'ans\').scrollIntoView({behavior:\'smooth\'})">Answer key</button>')+
 '<a class="ghost" style="text-decoration:none;border-radius:999px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center" href="child.html">Child page</a>'+
-'<button class="print" onclick="window.print()">Print today\u2019s sheet</button>'+
+(isRest?'':'<button class="print" onclick="window.print()">Print today\u2019s 2 pages</button>')+
 '</div></div>'+
 
+(isRest?'<main>'+page1+'</main>':
 '<main>'+
-'<section class="page'+density+'" aria-label="Worksheet page 1">'+
-'<span class="kicker">'+esc(GRADE_LABEL[grade])+' \u00b7 Week '+week+' \u00b7 '+DAY_NAMES[day-1]+' \u2014 '+DAY_KIND[day-1]+'</span>'+
-'<h1>'+esc(topic)+'</h1>'+
-'<p class="sub">Today\u2019s sheet is ready'+(name?', '+esc(name):'')+'. '+rhythmLine+'</p>'+
-(focusBits.length?'<p class="focus">'+esc(focusBits.join(' \u00b7 '))+'</p>':'')+
-'<div class="meta"><div><span>Name</span>'+(name?esc(name):'________________')+'</div>'+
-'<div><span>Date</span>____ / ____ / ________</div>'+
-'<div><span>Score</span><span class="stars">\u2606 \u2606 \u2606</span></div></div>'+
-
-(weekData.story?'<h2>'+storyHeading+'</h2><div class="story"><p>'+esc(personalize(weekData.story,name))+'</p></div>':'')+
-(shown.words.length?'<h2>'+wordHeading+'</h2>'+(day===1&&weekData.phonicsFocus?'<p style="margin:0 0 8px;font-weight:700">Listen for: '+esc(personalize(weekData.phonicsFocus,name))+'</p>':'')+'<div class="words">'+wordsHtml+'</div>':'')+
-(shown.math.length?'<h2>Math adventure</h2>'+mathHtml:'')+
-(shown.questions.length?'<h2>Think and write</h2>'+questionsHtml:'')+
-'<div class="bonus"><p><b>Bonus:</b> Draw something about '+esc(topic)+' for '+(name?esc(name):'you')+'. \u2605</p></div>'+
-'<div class="sign"><div>Parent signature<br><br>________________________</div>'+
-'<div>Great job today'+(name?', '+esc(name):'')+'!<br><span class="stars">\u2606 \u2606 \u2606</span></div></div>'+
-'<div class="foot"><span>Little Daily Sheet \u2014 36 weeks of learning</span><span>Free \u00b7 No ads \u00b7 No sign-up</span><span>Page 1 of 2</span></div>'+
-'</section>'+
-
-'<section class="page coloring" aria-label="Coloring page">'+
-'<span class="kicker">Your coloring reward</span>'+
-'<h1>Color '+esc(topic)+(name?', '+esc(name):'')+'!</h1>'+
-'<img src="'+coloringSrc+'" alt="Coloring page about '+esc(topic)+'" onerror="coloringError(this)">'+
-'<div class="foot"><span>Little Daily Sheet \u2014 36 weeks of learning</span><span>Free \u00b7 No ads \u00b7 No sign-up</span><span>Page 2 of 2</span></div>'+
-'</section>'+
-'</main>'+
+'<section class="page'+density+'" aria-label="Worksheet page 1">'+page1+'</section>'+
+'<section class="page'+density+(day===5?' coloring':'')+'" aria-label="'+(day===5?'Coloring page':'Worksheet page 2')+'">'+page2+'</section>'+
+'</main>')+
 
 '<section class="answer no-print" id="ans"><h2>Answer key <small style="font-size:15px">(for parents \u2014 this part never prints)</small></h2>'+
 (missing?'<p><b>This week\u2019s content is not loaded yet.</b> The sheet above is a placeholder until the week data arrives.</p>':'')+
-(answers.length?'<ol>'+answers.map(function(x){return '<li value="'+x.n+'">'+esc(personalize(x.a,name))+'</li>';}).join('')+'</ol>':'<p>No answers for this day yet.</p>')+
-(words.length?'<p><b>Words this week:</b> '+esc(words.map(function(w){return personalize(w,name);}).join(', '))+'</p>':'')+
-(codes.length?'<p><b>Skills:</b> '+esc(codes.join(' \u00b7 '))+'</p>':'')+
-'<p style="font-weight:700">Monday teaches, Tuesday to Thursday practice, Friday shows what stuck. Mark the day done above and it will light up on the <a href="child.html">child page</a>.</p>'+
+answerSections.map(function(sec){
+  return '<h3>'+esc(sec.title)+'</h3><ul>'+sec.lines.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul>';
+}).join('')+
+'<p style="font-weight:700">Monday writing, Tuesday puzzle, Wednesday math, Thursday activity, Friday check and coloring, Saturday music, Sunday rest. '+
+'Mark the day done above and it will light up on the <a href="child.html">child page</a>.</p>'+
 '</section>';
 applyPaper();
 </script>
