@@ -65,7 +65,7 @@ function applyReveal(){
  if(hero)document.querySelector('.photo').src=hero;
  const sym={soccer:'⚽',basketball:'🏀',baseball:'⚾',dino:'🦕',space:'🚀',castle:'🏰',racecar:'🏎️',robot:'🤖',games:'🎮',music:'🎸',ocean:'🐠',puppy:'🐶',kitten:'🐱',unicorn:'🦄',butterfly:'🦋'}[profile.symbol]||'⭐';
  document.querySelector('.minisheet small').textContent=(profile.level||'Grade 1')+' · Week '+(profile.week||1)+' '+sym;
- document.getElementById('wizard').innerHTML='<h3 style="margin:0 0 8px;font-size:24px">Welcome back!</h3><p style="margin:0 0 16px;font-weight:700;opacity:.8">Today\'s sheet is ready for '+n+'.</p><button class="btn" onclick="speak()">See '+(boy?'his':'her')+' sheet →</button> <button class="btn" style="background:#fff;color:var(--ink);border:2px solid #e7ddc8;box-shadow:none" onclick="restart()">Start over</button>';
+ document.getElementById('wizard').innerHTML='<h3 style="margin:0 0 8px;font-size:24px">Welcome back!</h3><p style="margin:0 0 16px;font-weight:700;opacity:.8">Today\'s sheet is ready for '+n+'.</p><button class="btn" onclick="speak();location.href='sheet.html'">See '+(boy?'his':'her')+' sheet →</button> <button class="btn" style="background:#fff;color:var(--ink);border:2px solid #e7ddc8;box-shadow:none" onclick="restart()">Start over</button>';
  document.getElementById('wbar').style.width='100%';
 }
 function speak(){try{const u=new SpeechSynthesisUtterance("Good morning, "+first(profile.name)+"! Ready for today's adventure?");u.lang='en-US';speechSynthesis.speak(u);}catch(e){}}
